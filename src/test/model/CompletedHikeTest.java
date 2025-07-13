@@ -54,9 +54,9 @@ import org.junit.jupiter.api.Test;
     void compareTwoHikesTest() {
         String output = hike1.compareTwoHikes(hike2);
         assertTrue(output.contains("Comparing Grouse Grind and Stawamus Chief Peak 1:"));
-        assertTrue(output.contains("Distance of hike:         2.5 km | 4.0 km"));
-        assertTrue(output.contains("Time it took to hike:     1.0 hr | 2.0 hr"));
-        assertTrue(output.contains("Average pace:          2.5 km/hr | 2.0 km/hr"));
+        assertTrue(output.contains("Distance of hike: 2.5 km | 4.0 km"));
+        assertTrue(output.contains("Time it took to hike: 1.0 hr | 2.0 hr"));
+        assertTrue(output.contains("Average pace: 2.5 km/hr | 2.0 km/hr"));
     }
 
 

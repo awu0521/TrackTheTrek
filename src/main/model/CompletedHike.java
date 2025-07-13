@@ -75,7 +75,7 @@ public class CompletedHike {
     * EFFECTS: returns average pace of hike (length/ time) 
     */
     public double avgPace() {
-        return 0.0; //stub
+        return (length/time); //stub
     }
 
     /*
@@ -83,7 +83,11 @@ public class CompletedHike {
     * EFFECTS: Compares two different hikes by returning avg pace, date hiked and names.
     */
     public String compareTwoHikes(CompletedHike other) {
-        return ""; //stub 
+        String compared = "Comparing " + name + " and " + other.name + ":" 
+        + "\n Distance of hike: " + length + " km" + " | " + other.length + " km"
+        + "\n Time it took to hike: " + time + " hr" + " | " + other.time + " hr"
+        + "\n Average pace: " + avgPace() + " km/hr | " + other.avgPace() + " km/hr";
+        return compared;
     }
 
 }
