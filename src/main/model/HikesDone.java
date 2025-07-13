@@ -44,7 +44,7 @@ public class HikesDone {
             for (CompletedHike h: hikesD) {
                 total += h.avgPace();
             }
-            return total/hikesD.size();
+            return total / hikesD.size();
         }
     }
 }
