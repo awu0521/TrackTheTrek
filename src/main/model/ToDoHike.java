@@ -57,16 +57,4 @@ public class ToDoHike {
 
     }
 
-    /*
-    * REQUIRES: 
-    * MODIFIES:
-    * EFFECTS: 
-    */
-
-    /*
-    * REQUIRES: 
-    * MODIFIES:
-    * EFFECTS: 
-    */
-
 }

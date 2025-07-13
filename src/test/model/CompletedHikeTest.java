@@ -35,7 +35,7 @@ import org.junit.jupiter.api.Test;
     }
 
     @Test
-    void testToStringFormat() {
+    void toStringTest() {
         String output = hike1.toString();
         assertTrue(output.contains("Completed hike name: Grouse Grind"));
         assertTrue(output.contains("Time it took to hike: 1.0"));
