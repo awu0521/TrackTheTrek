@@ -2,6 +2,7 @@ package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -33,19 +34,30 @@ public class HikesDoneTest {
         assertEquals(hike2, hikesD.getHike(hike2.getId()));
     }
 
+    @Test
+    void getHikeInvalidIdTest() {
+        hikesD.addHike(hike1);
+        assertEquals(null, hikesD.getHike(50));
+    }
+
     @Test 
     void addHikeTest() {
+        hikesD.addHike(hike1); 
         assertTrue(isAdded());
     }
 
     boolean isAdded() {
-        hikesD.addHike(hike1); 
         CompletedHike getHikeAgain = hikesD.getHike(hike1.getId());
         if (hike1 == getHikeAgain){
             return true;
         }else {
             return false;
         }
+    }
+
+    @Test 
+    void addHikeInvalidTest() {
+        assertFalse(isAdded());
     }
 
     @Test 
