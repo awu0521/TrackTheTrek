@@ -7,20 +7,20 @@ public class ToDoHike {
     private int id; // hike id
     private String name; // name of hike
     private String location; // location name of hike
-    private double length; // hike length 
+    private double length; // hike length in km
     private String date; // date of when user would like to hike
 
 
     /*
      * REQUIRES: hikeName to have > 0 in string length, dateSet having a future date
      * EFFECTS: hike id is a positive integer not assigned to any other hike;
-     * name is set to hikeName; location is set to locationName; 
-     * length is set to hikeLength; date is set to dateSet.
+     *          name is set to hikeName; location is set to locationName; 
+     *          length is set to hikeLength; date is set to dateSet.
      */
     public ToDoHike(String hikeName, String locationName, double hikeLength, String dateSet) {
-        id = nextHikeId; // assigns hike id
+        this.id = nextHikeId; // assigns hike id
         nextHikeId++; // next hike that user adds will be updated
-        name = hikeName;
+        this.name = hikeName;
         location = locationName;
         length = hikeLength; 
         date = dateSet;
@@ -52,8 +52,8 @@ public class ToDoHike {
     @Override
     public String toString() {
         String newline = System.lineSeparator();
-        return "Trail: " + name + newline + "Location: " + location 
-            + newline + "Length: " + length + newline + "Date set to hike: " + date;
+        return "Hike: " + name + newline + "Location: " + location 
+            + newline + "Length: " + length + " km" + newline + "Date set to hike: " + date;
 
     }
 
