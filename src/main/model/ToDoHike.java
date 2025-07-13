@@ -1,0 +1,67 @@
+package model;
+
+/* Represents a wishlist hiking trail having a hike name, rating, trail length, location name and date */
+public class ToDoHike {
+    
+    private static int nextHikeId = 1; // tracks hike so user can refer back to it if they wish 
+    private int id; // hike id
+    private String name; // name of hike
+    private String location; // location name of hike
+    private double length; // hike length 
+    private String date; // date of when user would like to hike
+
+
+    /*
+     * REQUIRES: hikeName to have > 0 in string length
+     * EFFECTS: hike id is a positive integer not assigned to any other hike;
+     * name is set to hikeName; location is set to locationName; 
+     * length is set to hikeLength; date is set to dateSet.
+     */
+    public ToDoHike(String hikeName, String locationName, double hikeLength, String dateSet) {
+        id = nextHikeId; // assigns hike id
+        nextHikeId++; // next hike that user adds will be updated
+        name = hikeName;
+        location = locationName;
+        length = hikeLength; 
+        date = dateSet;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name; 
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public double getLength() {
+        return length;
+    }
+
+    public String getDate() {
+        return date;
+    }
+
+    /*
+    * REQUIRES: 
+    * MODIFIES:
+    * EFFECTS: 
+    */
+
+    /*
+    * REQUIRES: 
+    * MODIFIES:
+    * EFFECTS: 
+    */
+
+    /*
+    * REQUIRES: 
+    * MODIFIES:
+    * EFFECTS: 
+    */
+
+}
