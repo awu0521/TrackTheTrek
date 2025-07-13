@@ -14,7 +14,7 @@ public class TrackTheTrek {
     private HikesDone hikesC;
     private ToDoHike hikeToDo;
 
-    // runs Tracking application
+    // runs Hiking application
     public TrackTheTrek() {
         input = new Scanner(System.in);
         hikesW = new Wishlist();
@@ -73,12 +73,13 @@ public class TrackTheTrek {
             input.nextLine();
             viewToDoHike(id);
         } else if (command.equals("6")) {
+            input.nextLine();
             System.out.print("Enter first hike name: ");
             String name1 = input.nextLine();
             System.out.print("Enter second hike name: ");
             String name2 = input.nextLine();
             compareHikes(name1, name2);
-        } 
+        }
     }
 
     // MODIFIES: this
@@ -101,14 +102,12 @@ public class TrackTheTrek {
         hikeToDo = new ToDoHike(name, location, length, date);
         hikesW.addHike(hikeToDo);
 
-        System.out.println("Yay! You just added a hiking wish! Press Enter to view.");
-        input.nextLine();
-        System.out.println(hikeToDo);
+        System.out.println("Yay! You just added a hiking wish!");
     }
 
     // MODIFIES: this
     // EFFECTS: prints hike names on wishlist,
-    // if wishlist is empty = "You have no hikes in your wishlist"
+    //          if wishlist is empty = "You have no hikes in your wishlist"
     private void viewWishlist() {
         if (hikesW.getHikeNames().isEmpty()) {
             System.out.println("You have no hikes in your wishlist!");
@@ -121,13 +120,48 @@ public class TrackTheTrek {
 
     // MODIFIES: this
     // EFFECTS: prints all completed hike names,
-    // if list is empty = "You have completed 0 hikes!"
+    //          if list is empty = "You have completed 0 hikes!"
     private void viewCompletedList() {
         if (hikesC.totalAvgPace() == 0.0) {
-            System.out.println("You have completed 0 hikes!");
+            input.nextLine();
+
+            System.out.println("You have completed 0 hikes! Do you want to add one? (y or n)");
+            String y = input.nextLine();
+
+            if (y.equalsIgnoreCase("y")) {
+                createHike();
+            }
+
         } else {
             System.out.println("COMING SOON: already finished 4 other user stories");
+            input.nextLine();
+            createHike();
         }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: creates a hike that has been hiked before
+    private void createHike() {
+        System.out.println("What is the name of the hike you would like to add?");
+        String name = input.nextLine();
+
+        System.out.println("How long did it take?");
+        double time = input.nextDouble();
+
+        System.out.println("What was the hike distance length in km?");
+        double length = input.nextDouble();
+        input.nextLine();
+
+        System.out.println("When did you go?");
+        String date = input.nextLine();
+
+        System.out.println("Rate your experience out of 5:");
+        int rating = input.nextInt();
+
+        CompletedHike hikeC = new CompletedHike(name, time, length, date, rating);
+        hikesC.addHike(hikeC);
+
+        System.out.println("Yay! Your hike has been recorded.");
     }
 
     // MODIFIES: this
@@ -149,7 +183,7 @@ public class TrackTheTrek {
     // EFFECTS: prints selected hike details
     private void viewToDoHike(int id) {
         System.out.println("Let's view a desired hike...");
-        ToDoHike hikeToDo = hikesW.getHike(id); 
+        ToDoHike hikeToDo = hikesW.getHike(id);
 
         if (hikeToDo != null) {
             System.out.println("Here are the details of your desired hike: ");
@@ -163,12 +197,17 @@ public class TrackTheTrek {
     // REQUIRES: two different completed hike names from user
     // MODIFIES: this
     // EFFECTS: prints two completed different hikes that user inputted for
-    // comparison
+    //          comparison
     private void compareHikes(String name1, String name2) {
         CompletedHike hike1 = hikesC.getHikeName(name1);
         CompletedHike hike2 = hikesC.getHikeName(name2);
-        
-        System.out.println(hike1.compareTwoHikes(hike2));
+
+        if (hike1 == null || hike2 == null) {
+            System.out.println("One or both hikes not found!");
+            return;
+        } else {
+            System.out.println(hike1.compareTwoHikes(hike2));
+        }
     }
 
 }
