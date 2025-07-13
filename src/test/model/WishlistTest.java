@@ -70,4 +70,16 @@ public class WishlistTest {
 
     }
 
+    @Test
+    void getHikeInvalidTest() {
+        assertEquals(null, hikesW.getHike(hike1.getId()));
+        assertEquals(null, hikesW.getHike(hike2.getId()));
+    }
+
+    @Test
+    void getHikeWrongIdTest() {
+        hikesW.addHike(hike1);
+        assertEquals(null, hikesW.getHike(hike2.getId()));
+    }
+
 }

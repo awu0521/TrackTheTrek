@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 
     @BeforeEach
     void setup() {
+        ToDoHike.resetNextId();
         hike1 = new ToDoHike("Grouse Grind", "Vancouver", 2.5, "2025-09-30");
     }
 

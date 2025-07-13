@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 
     @BeforeEach
     void setup() {
+        CompletedHike.resetNextId();
         hike1 = new CompletedHike("Grouse Grind", 1.0, 2.5, "2025-07-01", 4);
         hike2 = new CompletedHike("Stawamus Chief Peak 1", 2.0, 4.0, "2025-06-28", 3);
     }
