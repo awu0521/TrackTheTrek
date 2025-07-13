@@ -20,6 +20,7 @@ public class Wishlist {
         hikesW.add(h);
     }
 
+    // REQURIES: non empty list
     // MODIFIES: this
     // EFFECTS: gets and returns all hike names in wishlist so user can view it
     public List<String> getHikeNames() {
@@ -31,7 +32,7 @@ public class Wishlist {
     // MODIFIES: this
     // EFFECTS: returns the hike with the given id and removes it from the list;
     //          returns null if no such hike exists
-    public ToDoHike hikeCompleted(int id) {
+    public CompletedHike hikeCompleted(int id) {
         return null; //stub
     }
 
