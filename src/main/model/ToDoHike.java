@@ -47,7 +47,7 @@ public class ToDoHike {
     }
 
     /*
-     * EFFECTS: prints the details of the hike
+     * EFFECTS: prints the details of the future hike
      */
     @Override
     public String toString() {
