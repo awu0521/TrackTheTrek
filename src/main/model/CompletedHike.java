@@ -57,6 +57,10 @@ public class CompletedHike {
         return rating;
     }
 
+    public static void resetNextId() {
+        nextHikeId = 1;
+    }
+
     /*
      * EFFECTS: prints the details of the hike
      */

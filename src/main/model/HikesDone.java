@@ -31,7 +31,7 @@ public class HikesDone {
     // EFFECTS: gets a hike by name, returns null if hike is not found in list
     public CompletedHike getHikeName(String name) {
         for (CompletedHike h: hikesD) {
-            if (h.getName().equalsIgnoreCase(name)) {
+            if (h.getName().equals(name)) {
                 return getHike(h.getId());
             }
         }
