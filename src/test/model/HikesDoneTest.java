@@ -1,0 +1,52 @@
+package model;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+public class HikesDoneTest {
+
+    private HikesDone hikesD;
+    private CompletedHike hike1;
+    private CompletedHike hike2;
+
+    @BeforeEach
+    void setup() {
+        hikesD = new HikesDone();
+        hike1 = new CompletedHike("Grouse Grind", 1.0, 2.5, "2025-07-01", 4);
+        hike2 = new CompletedHike("Stawamus Chief Peak 1", 2.0, 4.0, "2025-06-28", 3);
+    }
+
+    @Test
+    void getHikeTest() {
+        assertEquals(hike1, hikesD.getHike(hike1.getId()));
+        assertEquals(hike2, hikesD.getHike(hike2.getId()));
+    }
+
+    @Test 
+    void addHikeTest() {
+        assertTrue(isAdded());
+    }
+
+    boolean isAdded() {
+        hikesD.addHike(hike1); 
+        CompletedHike getHikeAgain = hikesD.getHike(hike1.getId());
+        if (hike1 == getHikeAgain){
+            return true;
+        }else {
+            return false;
+        }
+    }
+
+    @Test 
+    void totalAvgPaceTest() {
+        hikesD.addHike(hike1);
+        hikesD.addHike(hike2);
+        double expectedAvg = (hike1.avgPace() + hike2.avgPace());
+        assertEquals(expectedAvg, hikesD.totalAvgPace());
+    }
+
+
+}
