@@ -20,12 +20,28 @@ public class Wishlist {
         hikesW.add(h);
     }
 
+    // REQUIRES: non empty list
+    // EFFECTS: gets the hike through id
+    public ToDoHike getHike(int id) {
+        for (ToDoHike h: hikesW) {
+            if (h.getId() == id) {
+                return h;
+            }
+        }
+
+        return null;
+    }
+
     // REQURIES: non empty list
     // MODIFIES: this
     // EFFECTS: gets and returns all hike names in wishlist so user can view it
     public List<String> getHikeNames() {
         List<String> names = new ArrayList<>();
-        // add a for loop where it gets all the names in Wishlist and transferred into name List with assigned Id.
+        for (ToDoHike h: hikesW) {
+            String nameWithId = h.getId() + ". " + h.getName();
+            names.add(nameWithId);
+        }      
+
         return names; 
     }
 
@@ -33,8 +49,14 @@ public class Wishlist {
     // EFFECTS: returns the hike with the given id and removes it from the list;
     //          returns null if no such hike exists
     public CompletedHike hikeCompleted(int id) {
-        return null; //stub
-    }
+        for (ToDoHike h: hikesW) {
+            if (id == h.getId()) {
+                CompletedHike c = new CompletedHike(h.getName(), 0.0, h.getLength(), "", 0);
+                return c;
+            }
+        }
 
+        return null; 
+    }
 
 }

@@ -25,32 +25,35 @@ public class WishlistTest {
 
     @Test
     void hikeCompletedTest() {
-        CompletedHike cHike1 = new CompletedHike("Central Park", 1.0, 3.0, "2025-07-14", 3);
-        CompletedHike cHike2 = new CompletedHike("Deer Lake", 1.0, 3.0, "2025-07-14", 3);  
-        assertTrue(!(isNull(cHike2)));
-        assertTrue(isNull(cHike1));
-    }
 
-    boolean isNull(CompletedHike c) {
-        if (c == hikesW.hikeCompleted(1)) {
-            return true;
-        }else {
-            return false;
-        }
+        CompletedHike c = hikesW.hikeCompleted(1);
+        CompletedHike c1 = new CompletedHike("Central Park", 0.0, 3.0, "", 0);
+
+        assertEquals(c1.getName(), c.getName());
+        assertEquals(c1.getTime(), c.getTime());
+        assertEquals(c1.getLength(), c.getLength());
+        assertEquals(c1.getDate(), c.getDate());
+        assertEquals(c1.getRating(), c.getRating());
     }
 
     @Test
     void addHikeTest() {
-        CompletedHike findHike = hikesW.hikeCompleted(hike1.getId()); 
-        assertEquals(hike1, findHike);
+        hikesW.addHike(hike1);
+        assertTrue(hike1 == hikesW.getHike(1));
+    }
+
+    @Test 
+    void getHikeTest() {
+        assertEquals(hike1, hikesW.getHike(hike1.getId()));
+        assertEquals(hike2, hikesW.getHike(hike2.getId()));
 
     }
 
     @Test
     void getHikeNames() {
         List<String> namesTest = new ArrayList<>();
-        namesTest.add("Central Park");
-        namesTest.add("Mount Seymour"); 
+        namesTest.add("1. Central Park");
+        namesTest.add("2. Mount Seymour"); 
         assertEquals(namesTest, hikesW.getHikeNames());
     }
 
