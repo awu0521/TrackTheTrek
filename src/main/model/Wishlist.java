@@ -31,17 +31,9 @@ public class Wishlist {
     // MODIFIES: this
     // EFFECTS: returns the hike with the given id and removes it from the list;
     //          returns null if no such hike exists
-    public ToDoHike getHikeById(int id) {
+    public ToDoHike hikeCompleted(int id) {
         return null; //stub
     }
-
-    // EFFECTS: view hikes
-    public List<ToDoHike> viewHikes() {
-        return hikesW; //stub
-    }
-
-
-
 
 
 }
