@@ -28,6 +28,16 @@ public class HikesDone {
         return null;
     }
 
+    // EFFECTS: gets a hike by name, returns null if hike is not found in list
+    public CompletedHike getHikeName(String name) {
+        for (CompletedHike h: hikesD) {
+            if (h.getName().equalsIgnoreCase(name)) {
+                return getHike(h.getId());
+            }
+        }
+        return null;
+    }
+
     // MODIFIES: this
     // EFFECTS: inserts a completed hike into the list of hikes finished
     public void addHike(CompletedHike h) {
