@@ -48,5 +48,10 @@ public class HikesDoneTest {
         assertEquals(expectedAvg, hikesD.totalAvgPace());
     }
 
+    @Test
+    void totalAvgPaceEmptyTest() {
+        assertEquals(0.0, hikesD.totalAvgPace());
+    }
+
 
 }

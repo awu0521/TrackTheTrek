@@ -29,7 +29,7 @@ public class HikesDone {
     }
 
 
-    //EFFECTS: adds all the average paces up from completed hikes
+    //EFFECTS: adds all the average paces up from completed hikes, 0 if no hikes in list
     public double totalAvgPace() {
         return 0.0; //stub
     }
