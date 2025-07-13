@@ -9,7 +9,7 @@ import java.util.List;
 
 public class HikesDone {
 
-    private List<CompletedHike> hikesD;  
+    private List<CompletedHike> hikesD;
 
     public HikesDone() {
 
@@ -17,9 +17,15 @@ public class HikesDone {
 
     }
 
-    // EFFECTS: gets a hike by id 
+    // EFFECTS: gets a hike by id, returns null if hike is not found in list
     public CompletedHike getHike(int id) {
-        return null; //stub
+        for (CompletedHike h: hikesD) {
+            if (h.getId() == id) {
+                return h;
+            }
+        }
+
+        return null;
     }
 
     // MODIFIES: this
@@ -28,9 +34,17 @@ public class HikesDone {
         hikesD.add(h);
     }
 
-
-    //EFFECTS: adds all the average paces up from completed hikes, 0 if no hikes in list
+    // EFFECTS: adds all the average paces up from completed hikes / total size of list, 
+    //          returns 0.0 if no hikes in list
     public double totalAvgPace() {
-        return 0.0; //stub
+        double total = 0.0;
+        if (hikesD.isEmpty()) {
+            return total;
+        } else {
+            for (CompletedHike h: hikesD) {
+                total += h.avgPace();
+            }
+            return total/hikesD.size();
+        }
     }
 }

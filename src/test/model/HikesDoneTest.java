@@ -19,8 +19,16 @@ public class HikesDoneTest {
         hike2 = new CompletedHike("Stawamus Chief Peak 1", 2.0, 4.0, "2025-06-28", 3);
     }
 
+     @Test
+    void getHikeEmptyTest() {
+        assertEquals(null, hikesD.getHike(hike1.getId()));
+        assertEquals(null, hikesD.getHike(hike2.getId()));
+    }
+
     @Test
     void getHikeTest() {
+        hikesD.addHike(hike1); 
+        hikesD.addHike(hike2); 
         assertEquals(hike1, hikesD.getHike(hike1.getId()));
         assertEquals(hike2, hikesD.getHike(hike2.getId()));
     }
@@ -44,7 +52,7 @@ public class HikesDoneTest {
     void totalAvgPaceTest() {
         hikesD.addHike(hike1);
         hikesD.addHike(hike2);
-        double expectedAvg = (hike1.avgPace() + hike2.avgPace());
+        double expectedAvg = ((hike1.avgPace() + hike2.avgPace())/2);
         assertEquals(expectedAvg, hikesD.totalAvgPace());
     }
 
