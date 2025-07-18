@@ -17,10 +17,10 @@ public class HikesDone {
 
     }
 
-    // EFFECTS: gets a hike by id, returns null if hike is not found in list
-    public CompletedHike getHike(int id) {
+    // EFFECTS: gets a hike by name, returns null if hike is not found in list
+    public CompletedHike getHike(String  name) {
         for (CompletedHike h: hikesD) {
-            if (h.getId() == id) {
+            if (h.getName() == name) {
                 return h;
             }
         }
@@ -28,20 +28,26 @@ public class HikesDone {
         return null;
     }
 
-    // EFFECTS: gets a hike by name, returns null if hike is not found in list
-    public CompletedHike getHikeName(String name) {
+    // EFFECTS: gets a hike by name, returns false if hike is not found in list
+    //          true if found
+    public Boolean findHikeByName(String name) {
         for (CompletedHike h: hikesD) {
             if (h.getName().equals(name)) {
-                return getHike(h.getId());
+                return true;
             }
         }
-        return null;
+        return false;
     }
 
     // MODIFIES: this
     // EFFECTS: inserts a completed hike into the list of hikes finished
     public void addHike(CompletedHike h) {
         hikesD.add(h);
+    }
+
+    // EFFECTS: returns the size of hike list
+    public int getHikeSize() {
+        return hikesD.size();
     }
 
     // EFFECTS: adds all the average paces up from completed hikes / total size of list, 

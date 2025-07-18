@@ -21,41 +21,70 @@ public class HikesDoneTest {
         hike2 = new CompletedHike("Stawamus Chief Peak 1", 2.0, 4.0, "2025-06-28", 3);
     }
 
+    @Test
+    void testGetHikeSize() {
+        hikesD.addHike(hike1);
+        assertEquals(1, hikesD.getHikeSize());
+        hikesD.addHike(hike2);
+        assertEquals(2, hikesD.getHikeSize());
+    }
+
      @Test
     void getHikeEmptyTest() {
-        assertEquals(null, hikesD.getHike(hike1.getId()));
-        assertEquals(null, hikesD.getHike(hike2.getId()));
+        assertEquals(null, hikesD.getHike(hike1.getName()));
+        assertEquals(null, hikesD.getHike(hike2.getName()));
     }
 
     @Test
     void getHikeTest() {
         hikesD.addHike(hike1); 
         hikesD.addHike(hike2); 
-        assertEquals(hike1, hikesD.getHike(hike1.getId()));
-        assertEquals(hike2, hikesD.getHike(hike2.getId()));
+        assertEquals(hike1, hikesD.getHike(hike1.getName()));
+        assertEquals(hike2, hikesD.getHike(hike2.getName()));
     }
 
     @Test
     void getHikeInvalidIdTest() {
         hikesD.addHike(hike1);
-        assertEquals(null, hikesD.getHike(50));
+        assertEquals(null, hikesD.getHike("Wrong Name"));
     }
 
     @Test
     void getHikeNameTest() {
         hikesD.addHike(hike1);
-        assertEquals(hike1, hikesD.getHikeName("Grouse Grind"));
+        assertEquals(hike1, hikesD.getHike("Grouse Grind"));
     }
 
     @Test
-    void getHikeNameInvalidTest() {
-        assertEquals(null, hikesD.getHikeName("Grouse Grind"));
+    void findHikeByNameInEmptyListInvalidTest() {
+        assertEquals(false, hikesD.findHikeByName("Grouse Grind"));
     }
+
+    @Test
+    void findHikeByNameInListofOneValidTest() {
+        hikesD.addHike(hike1);
+        assertEquals(true, hikesD.findHikeByName("Grouse Grind"));
+    }
+
+    @Test
+    void findHikeByNameInListofMultipleValidTest() {
+        hikesD.addHike(hike1);
+        hikesD.addHike(hike2);
+        assertEquals(true, hikesD.findHikeByName("Grouse Grind"));
+    }
+
+    @Test
+    void findHikeByNameInListofMultipleInValidTest() {
+        hikesD.addHike(hike1);
+        hikesD.addHike(hike2);
+        assertEquals(false, hikesD.findHikeByName("G Grind"));
+    }
+
 
     @Test
     void getHikeWrongNameTest() {
         hikesD.addHike(hike1);
-        assertEquals(null, hikesD.getHikeName("Wrong Name"));
+        assertEquals(null, hikesD.getHike("Wrong Name"));
     }
 
     @Test 
@@ -65,7 +94,7 @@ public class HikesDoneTest {
     }
 
     boolean isAdded() {
-        CompletedHike getHikeAgain = hikesD.getHike(hike1.getId());
+        CompletedHike getHikeAgain = hikesD.getHike(hike1.getName());
         if (hike1 == getHikeAgain){
             return true;
         }else {
