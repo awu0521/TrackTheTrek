@@ -95,6 +95,7 @@ public class TrackTheTrek {
     // EFFECTS: processes the user inputs after the input "4",
     // returns details of a finished hike based on hike id.
     private void step4() {
+        input.nextLine();
         System.out.println("Enter hike you've done before to view it's details: ");
         String name = input.nextLine();
         viewCompletedHike(name);
@@ -163,20 +164,20 @@ public class TrackTheTrek {
     // EFFECTS: prints all completed hike names,
     // if list is empty = "You have completed 0 hikes!"
     private void viewCompletedList() {
+        input.nextLine();
         if (hikesC.getHikeSize() == 0) {
-            input.nextLine();
 
             System.out.println("You have completed 0 hikes! Do you want to add one? (y or n)");
             String y = input.nextLine();
 
             if (y.equalsIgnoreCase("y")) {
                 addCompletedHike();
+            } else {
+                System.out.println("There are no completed hikes to view!");
             }
 
         } else {
-            System.out.println("COMING SOON: already finished 4 other user stories");
-            input.nextLine();
-            addCompletedHike();
+            System.out.println(hikesC.getHikeNames());
         }
     }
 
@@ -210,10 +211,11 @@ public class TrackTheTrek {
     // EFFECTS: prints selected hike details
     private void viewCompletedHike(String name) {
         System.out.println("Let's view a hike in detail...");
+         CompletedHike completedHike = hikesC.getHike(name);
 
         if (hikesC.findHikeByName(name)) {
             System.out.println("Here are the details of your completed hike: ");
-            System.out.println(hikesC.getHike(name));
+            System.out.println(completedHike);
         } else {
             System.out.println("No completed hike found with that name! ");
         }

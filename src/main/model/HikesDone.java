@@ -17,7 +17,7 @@ public class HikesDone {
 
     }
 
-    // EFFECTS: gets a hike by name, returns null if hike is not found in list
+    // EFFECTS: returns a hike by name, returns null if hike is not found in list
     public CompletedHike getHike(String  name) {
         for (CompletedHike h: hikesD) {
             if (h.getName() == name) {
@@ -48,6 +48,18 @@ public class HikesDone {
     // EFFECTS: returns the size of hike list
     public int getHikeSize() {
         return hikesD.size();
+    }
+
+    // EFFECTS: returns hike names in order of oldest -> latest added (numbered by id).
+    public List<String> getHikeNames() {
+        List<String> hikeNames = new ArrayList<>();
+        for (CompletedHike h: hikesD) {
+            String result =  h.getId() + ". " + h.getName();
+            hikeNames.add(result);
+        }
+        
+        return hikeNames;
+
     }
 
     // EFFECTS: adds all the average paces up from completed hikes / total size of list, 

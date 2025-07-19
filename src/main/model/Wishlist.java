@@ -21,7 +21,7 @@ public class Wishlist {
     }
 
     // REQUIRES: non empty list
-    // EFFECTS: gets the hike through id
+    // EFFECTS: gets the hike through id, returns null if not found
     public ToDoHike getHike(int id) {
         for (ToDoHike h: hikesW) {
             if (h.getId() == id) {
