@@ -22,3 +22,6 @@ This project can be used by the general audience such as:
 - As a user, I want to be able to view a statistical graph of all my past average paces in different hikes
 - As a user, I want to be able to compare two past hikes of my choosing and view the differences with the trails itself and the differences between my results
 
+- As a user, I want to have the option to save my tracking data before I quit the application  
+- As a user, I want to have the option to load the saved data when I open the application  
+
