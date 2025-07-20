@@ -81,7 +81,7 @@ class JsonWriterTest extends JsonTest {
         }
     }
 
-        @Test
+    @Test
     void testWriterEmptyHikesDone() {
         try {
             HikesDone d = new HikesDone("My Completed Hikes");

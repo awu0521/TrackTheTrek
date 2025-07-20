@@ -2,23 +2,42 @@ package ui;
 
 import java.util.Scanner;
 
+
 import model.ToDoHike;
 import model.Wishlist;
 import model.CompletedHike;
 import model.HikesDone;
 
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
+import java.io.FileNotFoundException;
+import java.io.IOException;
+
+
+
 public class TrackTheTrek {
+
+    private static final String JSON_W = "./data/wishlist.json";
+    private static final String JSON_D = "./data/hikesDone.json";
 
     private Scanner input;
     private Wishlist hikesW;
     private HikesDone hikesC;
     private ToDoHike hikeToDo;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+    
 
     // runs Hiking application
-    public TrackTheTrek() {
+    public TrackTheTrek() throws FileNotFoundException {
         input = new Scanner(System.in);
         hikesW = new Wishlist("My Hiking Wishlist");
         hikesC = new HikesDone("My Completed Hikes");
+        jsonWriter = new JsonWriter(JSON_W);
+        jsonReader = new JsonReader(JSON_W);
+        jsonWriter = new JsonWriter(JSON_D);
+        jsonReader = new JsonReader(JSON_D);
         runApp();
     }
 
@@ -51,6 +70,8 @@ public class TrackTheTrek {
                 + "\n4 - View details of a completed hike"
                 + "\n5 - View details of a wishlist hike"
                 + "\n6 - Compare two completed hikes"
+                + "\ns -> Save to file"
+                + "\nl -> Load from file"
                 + "\n7 - Exit");
     }
 
@@ -69,8 +90,12 @@ public class TrackTheTrek {
             step5();
         } else if (command.equals("6")) {
             step6();
+        } else if (command.equals("s")) {
+            save();
+        } else if (command.equals("l")) {
+            load();
         } else {
-            System.out.println("Input invalid. Please choose a valid number!");
+            System.out.println("Input invalid. Please choose a valid input!");
         }
     }
 
@@ -211,7 +236,7 @@ public class TrackTheTrek {
     // EFFECTS: prints selected hike details
     private void viewCompletedHike(String name) {
         System.out.println("Let's view a hike in detail...");
-         CompletedHike completedHike = hikesC.getHike(name);
+        CompletedHike completedHike = hikesC.getHike(name);
 
         if (hikesC.findHikeByName(name)) {
             System.out.println("Here are the details of your completed hike: ");
@@ -250,6 +275,37 @@ public class TrackTheTrek {
             return;
         } else {
             System.out.println(hike1.compareTwoHikes(hike2));
+        }
+    }
+
+    
+    // EFFECTS: saves the wishlist and hikesdone to file
+    private void save() {
+        try {
+            jsonWriter.open();
+            jsonWriter.writeW(hikesW);
+            jsonWriter.close();
+            System.out.println("Saved " + hikesW.getName() + " to " + JSON_W);
+            
+            jsonWriter.open();
+            jsonWriter.writeD(hikesC);
+            jsonWriter.close();
+            System.out.println("Saved " + hikesC.getName() + " to " + JSON_D);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to files: " + JSON_W + "and" + JSON_D);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads wishlist and hikesdone from file
+    private void load() {
+        try {
+            hikesW = jsonReader.readW();
+            System.out.println("Loaded " + hikesW.getName() + " from " + JSON_W);
+            hikesC = jsonReader.readD();
+            System.out.println("Loaded " + hikesC.getName() + " from " + JSON_D);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_W + "and" + JSON_D);
         }
     }
 

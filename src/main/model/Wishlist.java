@@ -77,7 +77,7 @@ public class Wishlist implements Writable {
         return null; 
     }
 
-     @Override
+    @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         json.put("name", name);

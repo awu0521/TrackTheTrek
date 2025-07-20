@@ -13,7 +13,8 @@ public class JsonTest {
         assertEquals(dateSet, d.getDate());
     }
 
-    protected void checkCompletedHike(String hikeName, double hikeTime, double hikeLength, String dateHiked, int rateHike, CompletedHike c) {
+    protected void checkCompletedHike(String hikeName, double hikeTime, 
+                                        double hikeLength, String dateHiked, int rateHike, CompletedHike c) {
         assertEquals(hikeName, c.getName());
         assertEquals(hikeTime, c.getTime());
         assertEquals(hikeLength, c.getLength());

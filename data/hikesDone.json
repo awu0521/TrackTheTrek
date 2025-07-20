@@ -1,0 +1,10 @@
+{
+    "name": "My Completed Hikes",
+    "HikesDone": [{
+        "date": "todau",
+        "rating": 5,
+        "length": 1,
+        "name": "grouse",
+        "time": 1
+    }]
+}

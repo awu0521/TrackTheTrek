@@ -1,4 +1,5 @@
 package persistence;
+
 import model.Wishlist;
 import model.HikesDone;
 import org.json.JSONObject;

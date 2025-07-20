@@ -72,9 +72,6 @@ public class ToDoHike implements Writable {
         json.put("length", length);
         json.put("location", location);
         json.put("name", name);
-        
-        
-        
         return json;
     }
 

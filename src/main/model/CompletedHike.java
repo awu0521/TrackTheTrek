@@ -1,7 +1,5 @@
 package model;
 
-import java.nio.channels.WritableByteChannel;
-
 import org.json.JSONObject;
 
 import persistence.Writable;
@@ -105,9 +103,9 @@ public class CompletedHike implements Writable {
         JSONObject json = new JSONObject();
         json.put("rating", rating);
         json.put("date", date);
-         json.put("time", time);
-         json.put("length", length);
-         json.put("time", time);
+        json.put("time", time);
+        json.put("length", length);
+        json.put("time", time);
         json.put("name", name);
         
         

@@ -29,7 +29,7 @@ public class HikesDoneTest {
         assertEquals(2, hikesD.getSize());
     }
 
-     @Test
+    @Test
     void getHikeEmptyTest() {
         assertEquals(null, hikesD.getHike(hike1.getName()));
         assertEquals(null, hikesD.getHike(hike2.getName()));
@@ -95,9 +95,9 @@ public class HikesDoneTest {
 
     boolean isAdded() {
         CompletedHike getHikeAgain = hikesD.getHike(hike1.getName());
-        if (hike1 == getHikeAgain){
+        if (hike1 == getHikeAgain) {
             return true;
-        }else {
+        } else {
             return false;
         }
     }
@@ -111,7 +111,7 @@ public class HikesDoneTest {
     void totalAvgPaceTest() {
         hikesD.addHike(hike1);
         hikesD.addHike(hike2);
-        double expectedAvg = ((hike1.avgPace() + hike2.avgPace())/2);
+        double expectedAvg = ((hike1.avgPace() + hike2.avgPace()) / 2);
         assertEquals(expectedAvg, hikesD.totalAvgPace());
     }
 
