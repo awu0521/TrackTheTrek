@@ -17,8 +17,8 @@ public class TrackTheTrek {
     // runs Hiking application
     public TrackTheTrek() {
         input = new Scanner(System.in);
-        hikesW = new Wishlist();
-        hikesC = new HikesDone();
+        hikesW = new Wishlist("My Hiking Wishlist");
+        hikesC = new HikesDone("My Completed Hikes");
         runApp();
     }
 
@@ -165,7 +165,7 @@ public class TrackTheTrek {
     // if list is empty = "You have completed 0 hikes!"
     private void viewCompletedList() {
         input.nextLine();
-        if (hikesC.getHikeSize() == 0) {
+        if (hikesC.getSize() == 0) {
 
             System.out.println("You have completed 0 hikes! Do you want to add one? (y or n)");
             String y = input.nextLine();

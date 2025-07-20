@@ -32,13 +32,15 @@ public class JsonWriter {
     // MODIFIES: this
     // EFFECTS: writes JSON representation of Wishlist to file
     public void writeW(Wishlist w) {
-        //stub
+        JSONObject json = w.toJson();
+        saveToFile(json.toString(TAB));
     }
 
     // MODIFIES: this
     // EFFECTS: writes JSON representation of HikesDone to file
     public void writeD(HikesDone d) {
-        //stub
+        JSONObject json = d.toJson();
+        saveToFile(json.toString(TAB));
     }
 
     // MODIFIES: this

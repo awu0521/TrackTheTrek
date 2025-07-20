@@ -1,10 +1,16 @@
 package model;
 
+import java.nio.channels.WritableByteChannel;
+
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /* Represents a completed hike from wishlist or from user directly,
  * has a hike name, rating, trail length, location name, time it took to hike and rating scale out of 5.
  */
 
-public class CompletedHike {
+public class CompletedHike implements Writable {
     
     private static int nextHikeId = 1; // tracks hike so user can refer back to it if they wish 
     private int id; // hike id
@@ -92,6 +98,23 @@ public class CompletedHike {
                 + "\n Time it took to hike: " + time + " hr" + " | " + other.time + " hr"
                 + "\n Average pace: " + avgPace() + " km/hr | " + other.avgPace() + " km/hr";
         return compared;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("rating", rating);
+        json.put("date", date);
+         json.put("time", time);
+         json.put("length", length);
+         json.put("time", time);
+        json.put("name", name);
+        
+        
+       
+        
+        
+        return json;
     }
 
 }

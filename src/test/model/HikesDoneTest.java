@@ -16,7 +16,7 @@ public class HikesDoneTest {
     @BeforeEach
     void setup() {
         CompletedHike.resetNextId();
-        hikesD = new HikesDone();
+        hikesD = new HikesDone("My completed hikes");
         hike1 = new CompletedHike("Grouse Grind", 1.0, 2.5, "2025-07-01", 4);
         hike2 = new CompletedHike("Stawamus Chief Peak 1", 2.0, 4.0, "2025-06-28", 3);
     }
@@ -24,9 +24,9 @@ public class HikesDoneTest {
     @Test
     void testGetHikeSize() {
         hikesD.addHike(hike1);
-        assertEquals(1, hikesD.getHikeSize());
+        assertEquals(1, hikesD.getSize());
         hikesD.addHike(hike2);
-        assertEquals(2, hikesD.getHikeSize());
+        assertEquals(2, hikesD.getSize());
     }
 
      @Test

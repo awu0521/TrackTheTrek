@@ -6,14 +6,19 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import persistence.Writable;
+
 /* Represents list of desired hikes */
-public class Wishlist {
+public class Wishlist implements Writable {
 
     private List<ToDoHike> hikesW; //list of ToDoHike
+    private String name;
 
-    public Wishlist() {
+    // EFFECTS: constructs wishlist with a name and empty list
+    public Wishlist(String name) {
 
         hikesW = new ArrayList<>();
+        this.name = name;
 
     }
 
@@ -21,6 +26,16 @@ public class Wishlist {
     // EFFECTS: inserts a future hike into the list of hikes to complete
     public void addHike(ToDoHike h) {
         hikesW.add(h);
+    }
+
+    // EFFECTS: gets size of list
+    public int getSize() {
+        return hikesW.size();
+    }
+
+    // EFFECTS: returns name of wishlist
+    public String getName() {
+        return this.name;
     }
 
     // REQUIRES: non empty list
@@ -60,6 +75,25 @@ public class Wishlist {
         }
 
         return null; 
+    }
+
+     @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("Wishlist", toDoHikesToJson());
+        return json;
+    }
+
+    // EFFECTS: returns things in this workroom as a JSON array
+    private JSONArray toDoHikesToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (ToDoHike t : hikesW) {
+            jsonArray.put(t.toJson());
+        }
+
+        return jsonArray;
     }
 
 }

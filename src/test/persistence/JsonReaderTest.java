@@ -49,7 +49,7 @@ class JsonReaderTest extends JsonTest {
 
     @Test
     void testReaderEmptyHikesDone() {
-        JsonReader reader = new JsonReader("./data/testReaderEmptyWorkRoom.json");
+        JsonReader reader = new JsonReader("./data/testReaderEmptyHikesDone.json");
         try {
             HikesDone d = reader.readD();
             assertEquals("My Completed Hikes", d.getName());

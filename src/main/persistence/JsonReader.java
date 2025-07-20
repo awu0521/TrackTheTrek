@@ -54,36 +54,61 @@ public class JsonReader {
 
     // EFFECTS: parses Wishlist from JSON object and returns it
     private Wishlist parseWishlist(JSONObject jsonObject) {
-        return null;//stub
+        String name = jsonObject.getString("name");
+        Wishlist w = new Wishlist(name);
+        addToDoHikes(w, jsonObject);
+        return w;
     }
 
     // EFFECTS: parses HikesDone from JSON object and returns it
     private HikesDone parseHikesDone(JSONObject jsonObject) {
-        return null;//stub
+        String name = jsonObject.getString("name");
+        HikesDone d = new HikesDone(name);
+        addCompletedHikes(d, jsonObject);
+        return d;
     }
 
     // MODIFIES: Wishlist
     // EFFECTS: parses list of ToDoHike from json file and adds to the Wishlist
-    private void addToDoHikes(Wishlist w, JSONObject jsonobject) {
-        //stub
+    private void addToDoHikes(Wishlist w, JSONObject jsonObject) {
+        JSONArray jsonArray = jsonObject.getJSONArray("Wishlist");
+        for (Object json : jsonArray) {
+            JSONObject nextToDoHike = (JSONObject) json;
+            addToDoHike(w, nextToDoHike);
+        }
     }
 
     // MODIFIES: Wishlist
     // EFFECTS: parses ToDoHike from JSON Object and adds it to Wishlist
     private void addToDoHike(Wishlist w, JSONObject jsonObject) {
-        //stub
+        String name = jsonObject.getString("name");
+        String location = jsonObject.getString("location");
+        Double length = jsonObject.getDouble("length");
+        String date = jsonObject.getString("date");
+        ToDoHike h = new ToDoHike(name, location, length, date);
+        w.addHike(h);
     }
 
     // MODIFIES: HikesDone
     // EFFECTS: parses list of CompletedHike from json file and adds to the HikesDone
-    private void addCompletedHikes(Wishlist w, JSONObject jsonobject) {
-        //stub
+    private void addCompletedHikes(HikesDone h, JSONObject jsonObject) {
+        JSONArray jsonArray = jsonObject.getJSONArray("HikesDone");
+        for (Object json : jsonArray) {
+            JSONObject nextCompletedHike = (JSONObject) json;
+            addCompletedHike(h, nextCompletedHike);
+        }
     }
 
     // MODIFIES: HikesDone
     // EFFECTS: parses CompletedHike from JSON Object and adds it to HikesDone
-    private void addCompletedHike(Wishlist w, JSONObject jsonObject) {
-        //stub
+    private void addCompletedHike(HikesDone h, JSONObject jsonObject) {
+        String name = jsonObject.getString("name");
+        Double time = jsonObject.getDouble("time");
+        Double length = jsonObject.getDouble("length");
+        String date = jsonObject.getString("date");
+        Integer rating = jsonObject.getInt("rating");
+        CompletedHike c = new CompletedHike(name, time, length, date, rating);
+        h.addHike(c);
     }
 
 

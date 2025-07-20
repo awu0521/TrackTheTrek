@@ -1,7 +1,11 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /* Represents a wishlist hiking trail having a hike name, rating, trail length, location name and a future date */
-public class ToDoHike {
+public class ToDoHike implements Writable {
     
     private static int nextHikeId = 1; // tracks hike so user can refer back to it if they wish 
     private int id; // hike id
@@ -59,6 +63,19 @@ public class ToDoHike {
         return "Hike: " + name + newline + "Location: " + location 
             + newline + "Length: " + length + " km" + newline + "Date set to hike: " + date;
 
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("date", date);
+        json.put("length", length);
+        json.put("location", location);
+        json.put("name", name);
+        
+        
+        
+        return json;
     }
 
 }

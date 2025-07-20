@@ -3,29 +3,41 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /* 
  * Represents list of hikes completed 
  */
 
-public class HikesDone {
+public class HikesDone implements Writable {
 
     private List<CompletedHike> hikesD;
+    private String name;
 
-    public HikesDone() {
+    public HikesDone(String name) {
 
         hikesD = new ArrayList<>();
+        this.name = name;
 
     }
 
     // EFFECTS: returns a hike by name, returns null if hike is not found in list
     public CompletedHike getHike(String  name) {
         for (CompletedHike h: hikesD) {
-            if (h.getName() == name) {
+            if (h.getName().equals(name)) {
                 return h;
             }
         }
 
         return null;
+    }
+
+    // EFFECTS: returns list name
+    public String getName() {
+        return this.name;
     }
 
     // EFFECTS: gets a hike by name, returns false if hike is not found in list
@@ -46,7 +58,7 @@ public class HikesDone {
     }
 
     // EFFECTS: returns the size of hike list
-    public int getHikeSize() {
+    public int getSize() {
         return hikesD.size();
     }
 
@@ -74,5 +86,24 @@ public class HikesDone {
             }
             return total / hikesD.size();
         }
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("HikesDone", toDoHikesToJson());
+        json.put("name", name);
+        return json;
+    }
+
+    // EFFECTS: returns things in this workroom as a JSON array
+    private JSONArray toDoHikesToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (CompletedHike c : hikesD) {
+            jsonArray.put(c.toJson());
+        }
+
+        return jsonArray;
     }
 }

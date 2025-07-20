@@ -16,7 +16,7 @@ public class WishlistTest {
     @BeforeEach
     void setup() {
         ToDoHike.resetNextId();
-        hikesW = new Wishlist();
+        hikesW = new Wishlist("My hike wishes");
         hike1 = new ToDoHike("Central Park", "Burnaby", 3.0, "2025-07-14");
         hike2 = new ToDoHike("Mount Seymour", "Vancouver", 9.0, "2025-08-16");
 

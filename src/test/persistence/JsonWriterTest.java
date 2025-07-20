@@ -59,8 +59,10 @@ class JsonWriterTest extends JsonTest {
     void testWriterGeneralWishlist() {
         try {
             Wishlist w = new Wishlist("My Hiking Wishlist");
-            w.addHike(new ToDoHike("Grouse", "Vancouver", 1.5, "07/21/2025"));
-            w.addHike(new ToDoHike("Seymour", "Vancouver", 1.7, "07/27/2025"));
+            ToDoHike g = new ToDoHike("Grouse", "Vancouver", 1.5, "07/21/2025");
+            ToDoHike s = new ToDoHike("Seymour", "Vancouver", 1.7, "07/27/2025");
+            w.addHike(g);
+            w.addHike(s);
             JsonWriter writer = new JsonWriter("./data/testWriterGeneralWishlist.json");
             writer.open();
             writer.writeW(w);
@@ -71,8 +73,8 @@ class JsonWriterTest extends JsonTest {
             assertEquals("My Hiking Wishlist", w.getName());
             List<String> hikes = w.getHikeNames();
             assertEquals(2, hikes.size());
-            checkToDoHike("Grouse", "Vancouver", 1.5, "07/21/2025", w.getHike(1));
-            checkToDoHike("Seymour", "Vancouver", 1.7, "07/27/2025", w.getHike(2));
+            checkToDoHike("Grouse", "Vancouver", 1.5, "07/21/2025", g);
+            checkToDoHike("Seymour", "Vancouver", 1.7, "07/27/2025", s);
 
         } catch (IOException e) {
             fail("Exception should not have been thrown");
@@ -88,7 +90,7 @@ class JsonWriterTest extends JsonTest {
             writer.writeD(d);
             writer.close();
 
-            JsonReader reader = new JsonReader("./data/testWriterEmptyWishlist.json");
+            JsonReader reader = new JsonReader("./data/testWriterEmptyHikesDone.json");
             d = reader.readD();
             assertEquals("My Completed Hikes", d.getName());
             assertEquals(0, d.getSize());
@@ -110,7 +112,7 @@ class JsonWriterTest extends JsonTest {
 
             JsonReader reader = new JsonReader("./data/testWriterGeneralHikesDone.json");
             d = reader.readD();
-            assertEquals("My Hiking Wishlist", d.getName());
+            assertEquals("My Completed Hikes", d.getName());
             List<String> hikes = d.getHikeNames();
             assertEquals(2, hikes.size());
             checkCompletedHike("Grouse", 1.0, 1.5, "07/01/2025", 5, d.getHike("Grouse"));

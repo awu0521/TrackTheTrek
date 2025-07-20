@@ -1,21 +1,19 @@
 {
-  "HikesDone": [
-    {
-	"name": "Grouse",
-	"time": "1",
-	"length": "1.5",
-	"date" : "07/01/2025",
-    "rating" : "5"
-
-    },
-    {
-	"name": "Seymour",
-	"time": "2",
-	"length": "3",
-	"date" : "06/20/2025",
-    "rating" : "3"
-    }
-  ],
-
-  "name": "My Completed Hikes"
+    "name": "My Completed Hikes",
+    "HikesDone": [
+        {
+            "date": "07/01/2025",
+            "rating": 5,
+            "length": 1.5,
+            "name": "Grouse",
+            "time": 1
+        },
+        {
+            "date": "06/20/2025",
+            "rating": 3,
+            "length": 3,
+            "name": "Seymour",
+            "time": 2
+        }
+    ]
 }
