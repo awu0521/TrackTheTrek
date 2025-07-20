@@ -2,6 +2,7 @@ package persistence;
 
 import model.Wishlist;
 import model.HikesDone;
+import model.ToDoHike;
 
 import org.junit.jupiter.api.Test;
 
@@ -67,8 +68,10 @@ class JsonReaderTest extends JsonTest {
             assertEquals("My Hiking Wishlist", w.getName());
             List<String> hikes = w.getHikeNames(); 
             assertEquals(2, hikes.size());
-            checkToDoHike("Grouse", "Vancouver", 1.5, "07/21/2025", w.getHike(1));
-            checkToDoHike("Seymour", "Vancouver", 1.7, "07/27/2025", w.getHike(2));
+            ToDoHike h1 = new ToDoHike("Grouse", "Vancouver", 1.5, "07/21/2025");
+            ToDoHike h2 = new ToDoHike("Seymour", "Vancouver", 1.7, "07/27/2025");
+            checkToDoHike("Grouse", "Vancouver", 1.5, "07/21/2025", h1);
+            checkToDoHike("Seymour", "Vancouver", 1.7, "07/27/2025", h2);
         } catch (IOException e) {
             fail("Couldn't read from file");
         }

@@ -1,0 +1,9 @@
+{
+    "name": "My Hiking Wishlist",
+    "Wishlist": [{
+        "date": "tomorrow",
+        "length": 10,
+        "name": "seymour",
+        "location": "van"
+    }]
+}

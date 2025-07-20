@@ -25,8 +25,10 @@ public class TrackTheTrek {
     private Wishlist hikesW;
     private HikesDone hikesC;
     private ToDoHike hikeToDo;
-    private JsonWriter jsonWriter;
-    private JsonReader jsonReader;
+    private JsonWriter jsonWriterW;
+    private JsonReader jsonReaderW;
+    private JsonWriter jsonWriterD;
+    private JsonReader jsonReaderD;
     
 
     // runs Hiking application
@@ -34,10 +36,10 @@ public class TrackTheTrek {
         input = new Scanner(System.in);
         hikesW = new Wishlist("My Hiking Wishlist");
         hikesC = new HikesDone("My Completed Hikes");
-        jsonWriter = new JsonWriter(JSON_W);
-        jsonReader = new JsonReader(JSON_W);
-        jsonWriter = new JsonWriter(JSON_D);
-        jsonReader = new JsonReader(JSON_D);
+        jsonWriterW = new JsonWriter(JSON_W);
+        jsonReaderW = new JsonReader(JSON_W);
+        jsonWriterD = new JsonWriter(JSON_D);
+        jsonReaderD = new JsonReader(JSON_D);
         runApp();
     }
 
@@ -282,14 +284,15 @@ public class TrackTheTrek {
     // EFFECTS: saves the wishlist and hikesdone to file
     private void save() {
         try {
-            jsonWriter.open();
-            jsonWriter.writeW(hikesW);
-            jsonWriter.close();
+            jsonWriterW.open();
+            jsonWriterW.writeW(hikesW);
+            jsonWriterW.close();
+
+            jsonWriterD.open();
+            jsonWriterD.writeD(hikesC);
+            jsonWriterD.close();
+
             System.out.println("Saved " + hikesW.getName() + " to " + JSON_W);
-            
-            jsonWriter.open();
-            jsonWriter.writeD(hikesC);
-            jsonWriter.close();
             System.out.println("Saved " + hikesC.getName() + " to " + JSON_D);
         } catch (FileNotFoundException e) {
             System.out.println("Unable to write to files: " + JSON_W + "and" + JSON_D);
@@ -300,9 +303,9 @@ public class TrackTheTrek {
     // EFFECTS: loads wishlist and hikesdone from file
     private void load() {
         try {
-            hikesW = jsonReader.readW();
+            hikesW = jsonReaderW.readW();
             System.out.println("Loaded " + hikesW.getName() + " from " + JSON_W);
-            hikesC = jsonReader.readD();
+            hikesC = jsonReaderD.readD();
             System.out.println("Loaded " + hikesC.getName() + " from " + JSON_D);
         } catch (IOException e) {
             System.out.println("Unable to read from file: " + JSON_W + "and" + JSON_D);

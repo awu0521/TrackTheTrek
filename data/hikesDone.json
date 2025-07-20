@@ -1,7 +1,7 @@
 {
     "name": "My Completed Hikes",
     "HikesDone": [{
-        "date": "todau",
+        "date": "today",
         "rating": 5,
         "length": 1,
         "name": "grouse",
