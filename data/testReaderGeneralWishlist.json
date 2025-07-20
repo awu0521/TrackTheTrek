@@ -1,0 +1,21 @@
+{
+  "Wishlist": [
+    {
+	"id" : "1",
+	"name": "Grouse",
+	"location": "Vancouver",
+	"length": "1.5",
+	"date" : "07/21/2025"
+
+    },
+    {
+	"id" : "2",
+	"name": "Seymour",
+	"location": "Vancouver",
+	"length": "1.7",
+	"date" : "07/27/2025"
+    }
+  ],
+
+  "name" : "My Hiking Wishlist"
+}
