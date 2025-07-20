@@ -1,7 +1,6 @@
 {
   "HikesDone": [
     {
-	"id" : "1",
 	"name": "Grouse",
 	"time": "1",
 	"length": "1.5",
@@ -10,7 +9,6 @@
 
     },
     {
-	"id" : "2",
 	"name": "Seymour",
 	"time": "2",
 	"length": "3",

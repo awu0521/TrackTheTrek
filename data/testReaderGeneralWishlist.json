@@ -1,7 +1,6 @@
 {
   "Wishlist": [
     {
-	"id" : "1",
 	"name": "Grouse",
 	"location": "Vancouver",
 	"length": "1.5",
@@ -9,7 +8,6 @@
 
     },
     {
-	"id" : "2",
 	"name": "Seymour",
 	"location": "Vancouver",
 	"length": "1.7",
