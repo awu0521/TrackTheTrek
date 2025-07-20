@@ -1,7 +1,5 @@
 package persistence;
 
-import model.ToDoHike;
-import model.CompletedHike;
 import model.Wishlist;
 import model.HikesDone;
 
@@ -29,7 +27,8 @@ class JsonReaderTest extends JsonTest {
     void testReaderNonExistentHikesDoneFile() {
         JsonReader reader = new JsonReader("./data/noSuchFile.json");
         try {
-            HikesDone d = reader.readD();
+            HikesDone d;
+            d = reader.readD();
             fail("IOException expected");
         } catch (IOException e) {
             // pass
