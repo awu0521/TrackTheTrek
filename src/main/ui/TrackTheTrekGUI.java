@@ -1,5 +1,7 @@
 package ui;
 
+import java.awt.*;
+
 import javax.swing.*;
 
 public class TrackTheTrekGUI {
@@ -9,6 +11,44 @@ public class TrackTheTrekGUI {
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             frame.setSize(800, 600);
             frame.setVisible(true);
+
+            frame.setLayout(new BorderLayout());
+
+            JPanel topPanel = new JPanel(); // for menu buttons
+            JPanel middlePanel = new JPanel(new GridLayout(1, 2, 10, 0)); // to display the two lists side by side
+            JPanel bottomPanel = new JPanel(); // for viewing hike details
+
+            // Title
+            JLabel mainTitle = new JLabel("Track The Trek", SwingConstants.CENTER);
+            mainTitle.setFont( new Font("Arial", Font.BOLD, 25));
+            topPanel.add(mainTitle, BorderLayout.NORTH);
+
+            // Create left panel with title and list
+            JPanel leftPanel = new JPanel(new BorderLayout());
+            JLabel title1 = new JLabel("My Hiking Wishlist", SwingConstants.CENTER);
+            title1.setFont(new Font("Arial", Font.ITALIC, 16));
+            JList<String> wishlistList = new JList<>(new DefaultListModel<>()); // LIST OF WISHLIST HIKES
+            leftPanel.add(title1, BorderLayout.NORTH);
+            leftPanel.add(new JScrollPane(wishlistList), BorderLayout.CENTER);
+
+            // Create right panel with title and list
+            JPanel rightPanel = new JPanel(new BorderLayout());
+            JLabel title2 = new JLabel("My Completed Hikes", SwingConstants.CENTER);
+            title2.setFont(new Font("Arial", Font.ITALIC, 16));
+            JList<String> completedList = new JList<>(new DefaultListModel<>()); //LIST OF COMPLETED HIKES
+            rightPanel.add(title2, BorderLayout.NORTH);
+            rightPanel.add(new JScrollPane(completedList), BorderLayout.CENTER);
+
+            middlePanel.add(leftPanel);
+            middlePanel.add(rightPanel);
+
+
+            // turn the panels visible
+            frame.add(topPanel, BorderLayout.NORTH);
+            frame.add(middlePanel, BorderLayout.CENTER);
+            frame.add(bottomPanel, BorderLayout.SOUTH);
+            frame.setVisible(true);
+
         });
     }
 }
