@@ -5,6 +5,8 @@ import java.awt.*;
 import javax.swing.*;
 
 public class TrackTheTrekGUI {
+    
+
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame("Track The Trek");
@@ -12,16 +14,25 @@ public class TrackTheTrekGUI {
             frame.setSize(800, 600);
             frame.setVisible(true);
 
+            // Image icon
+            ImageIcon image = new ImageIcon(TrackTheTrekGUI.class.getResource("logo.jpg"));
+            Image scaledImage = image.getImage().getScaledInstance(32, 32, Image.SCALE_SMOOTH);
+            frame.setIconImage(scaledImage);
             frame.setLayout(new BorderLayout());
 
             JPanel topPanel = new JPanel(); // for menu buttons
+            topPanel.setBackground(new Color(63, 110, 66));
             JPanel middlePanel = new JPanel();
             middlePanel.setLayout(new BoxLayout(middlePanel, BoxLayout.X_AXIS)); // to display the two lists side by side
             JPanel bottomPanel = new JPanel(); // for viewing hike details
 
+
             // Title
-            JLabel mainTitle = new JLabel("Track The Trek", SwingConstants.CENTER);
-            mainTitle.setFont( new Font("Arial", Font.BOLD, 35));
+            JLabel mainTitle = new JLabel("Track The Trek 🌸", SwingConstants.CENTER);
+            mainTitle.setFont( new Font("Segoe UI Emoji", Font.BOLD, 30));
+            mainTitle.setForeground(new Color(240, 197, 224));
+            mainTitle.setBorder(BorderFactory.createEmptyBorder(20, 5, 10, 5));
+
             topPanel.add(mainTitle, BorderLayout.NORTH);
 
             // Create left panel with title and list
@@ -51,7 +62,7 @@ public class TrackTheTrekGUI {
             middlePanel.add(Box.createHorizontalStrut(20));
             middlePanel.add(rightPanel);
             middlePanel.add(Box.createHorizontalStrut(40));
-            
+
             // turn the panels visible
             frame.add(topPanel, BorderLayout.NORTH);
             frame.add(middlePanel, BorderLayout.CENTER);
