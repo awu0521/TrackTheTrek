@@ -85,7 +85,7 @@ public class Wishlist implements Writable {
         return json;
     }
 
-    // EFFECTS: returns things in this workroom as a JSON array
+    // EFFECTS: returns things in this wishlist as a JSON array
     private JSONArray toDoHikesToJson() {
         JSONArray jsonArray = new JSONArray();
 
