@@ -12,6 +12,13 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * Manages interaction between the TrackTheTrek GUI and the model package.
+ * Handles operations for adding, retrieving, and comparing hikes in both
+ * the wishlist and completed hikes lists, as well as saving and loading
+ * application state to and from JSON files.
+ */
+
 public class ManagerForGUI {
 
     private static final String JSON_W = "./data/wishlist.json";
@@ -71,8 +78,10 @@ public class ManagerForGUI {
     public String compareHikes(String name1, String name2) {
         CompletedHike h1 = hikesC.getHike(name1);
         CompletedHike h2 = hikesC.getHike(name2);
-        if (h1 == null || h2 == null)
+        if (h1 == null || h2 == null) {
             return "One or both hikes not found.";
+        }
+
         return h1.compareTwoHikes(h2);
     }
 
@@ -86,8 +95,8 @@ public class ManagerForGUI {
     }
 
     public void load() throws IOException {
-        ToDoHike.resetNextId(); 
-        CompletedHike.resetNextId(); 
+        ToDoHike.resetNextId();
+        CompletedHike.resetNextId();
         hikesW = jsonReaderW.readW();
         hikesC = jsonReaderD.readD();
     }
