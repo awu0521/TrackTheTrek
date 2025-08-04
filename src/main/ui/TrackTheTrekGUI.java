@@ -15,6 +15,8 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
     private JButton addW;
     private JButton addC;
     private JButton viewDetails;
+    private JLabel detailTitle;
+    private JPanel hikingDetails;
     private ManagerForGUI manager;
     private DefaultListModel<String> wishlist;
     DefaultListModel<String> completed;
@@ -178,12 +180,25 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         subCenter.add(subCenterTop, BorderLayout.NORTH);
         subCenterTop.setLayout(new BoxLayout(subCenterTop, BoxLayout.Y_AXIS));
         subCenterTop.setBackground(new Color(105, 164, 110));
+        bottomPanel.add(subCenter);
 
-        bottomPanel.add(subCenter, BorderLayout.CENTER);
         JLabel hikeDetails = new JLabel(" Hike Details!");
         hikeDetails.setFont(new Font("Arial", Font.BOLD, 30));
         hikeDetails.setForeground(softYellow);
         hikeDetails.setBorder(BorderFactory.createEmptyBorder(10, 10, 0, 10));
+
+        // viewing details area
+
+        hikingDetails = new JPanel(new BorderLayout());
+        hikingDetails.setPreferredSize(new Dimension(350, 250)); 
+        subCenter.add(hikingDetails, BorderLayout.EAST);
+        hikingDetails.setBackground(new Color(105, 164, 110));
+        hikingDetails.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
+
+
+        JPanel imageArea = new JPanel(new BorderLayout());
+        imageArea.setBackground(new Color(105, 164, 110));
+        subCenter.add(imageArea, BorderLayout.WEST);
 
         // add button for user to click and choose what hike they want to see
         viewDetails = new JButton("view a hike");
@@ -316,7 +331,7 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         }
 
         if (e.getSource() == viewDetails) {
-            String[] options = { "Completed Hike", "Wishlist Hike" };
+            String[] options = { "Wishlist Hike", "Completed Hike" };
             int choice = JOptionPane.showOptionDialog(
                     this,
                     "What type of hike do you want to view?",
@@ -328,16 +343,25 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
                     options[0]);
 
             if (choice == JOptionPane.CLOSED_OPTION) {
-                return; 
+                return;
             }
 
             if (choice == 0) {
-                // chose "Completed Hike"
 
+                String indexStr = JOptionPane.showInputDialog(this,
+                        "What is the hike number (according to the list above)?");
+                Integer index = Integer.parseInt(indexStr);
 
+                String htmlText = "<html>" + manager.getToDoHike(index).toString().replace("\n", "<br> <br>") + "</html>";
+                detailTitle = new JLabel(htmlText);
+                detailTitle.setFont(new Font("Arial", Font.BOLD, 15));
+
+                hikingDetails.removeAll();
+                hikingDetails.add(detailTitle, BorderLayout.NORTH);
+                hikingDetails.revalidate();
+                hikingDetails.repaint();
 
             } else if (choice == 1) {
-                // chose "Wishlist Hike"
 
             }
         }

@@ -58,9 +58,8 @@ public class ToDoHike implements Writable {
      */
     @Override
     public String toString() {
-        String newline = System.lineSeparator();
-        return "Hike: " + name + newline + "Location: " + location
-                + newline + "Length: " + length + " km" + newline + "Date set to hike: " + date;
+        return "Hike: " + name + "\n" + "Location: " + location
+                + "\n" + "Length: " + length + " km" + "\n" + "Date set to hike: " + date;
 
     }
 
