@@ -39,7 +39,7 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         middlePanel.setLayout(new BoxLayout(middlePanel, BoxLayout.X_AXIS));
 
         JPanel bottomPanel = new JPanel(); // for viewing hike details
-        bottomPanel.setLayout(new BorderLayout()); 
+        bottomPanel.setLayout(new BorderLayout());
         bottomPanel.setBackground(new Color(105, 164, 110));
         bottomPanel.setPreferredSize(new Dimension(1000, 300));
 
@@ -143,11 +143,11 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         middlePanel.add(rightPanel);
         middlePanel.add(Box.createHorizontalStrut(40));
 
-        //BOTTOM PANEL: details of selected hike
+        // BOTTOM PANEL: details of selected hike
         // TODO: add a button next to every hike name in the list
         // TODO: when button is pressed show the hike details on this panel!
 
-        //sub panel to add padding effect
+        // sub panel to add padding effect
         JPanel subTop = new JPanel();
         subTop.setBackground(new Color(63, 110, 66));
         subTop.setPreferredSize(new Dimension(1000, 20));
@@ -166,6 +166,21 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         bottomPanel.add(subRight, BorderLayout.EAST);
         bottomPanel.add(subLeft, BorderLayout.WEST);
 
+        // bottom panel details
+
+        // title for bottom panel
+        JPanel subCenter = new JPanel();
+        subCenter.setLayout(new BorderLayout());
+        subCenter.setBackground(new Color(105, 164, 110));
+        bottomPanel.add(subCenter, BorderLayout.CENTER);
+        JLabel hikeDetails = new JLabel(" Hike Details!", SwingConstants.LEFT);
+        hikeDetails.setFont(new Font("Arial", Font.BOLD, 20));
+        hikeDetails.setForeground(softYellow);
+        hikeDetails.setBorder(
+                BorderFactory.createCompoundBorder(
+                        BorderFactory.createDashedBorder(softYellow),
+                        BorderFactory.createEmptyBorder(10, 10, 10, 10))); // to make both padding and the dashed border
+        subCenter.add(hikeDetails, BorderLayout.NORTH);
 
         // turn the panels visible
         frame.add(topPanel, BorderLayout.NORTH);
