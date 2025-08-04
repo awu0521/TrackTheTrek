@@ -21,7 +21,7 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         manager = new ManagerForGUI();
         JFrame frame = new JFrame("Track The Trek");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(800, 600);
+        frame.setSize(1000, 900);
         frame.setVisible(true);
 
         // Image icon
@@ -39,7 +39,9 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         middlePanel.setLayout(new BoxLayout(middlePanel, BoxLayout.X_AXIS));
 
         JPanel bottomPanel = new JPanel(); // for viewing hike details
-        // TODO: add color background and layout.
+        bottomPanel.setLayout(new BorderLayout()); 
+        bottomPanel.setBackground(new Color(105, 164, 110));
+        bottomPanel.setPreferredSize(new Dimension(1000, 300));
 
         // Title
         JLabel mainTitle = new JLabel("Track The Trek", SwingConstants.CENTER);
@@ -140,6 +142,30 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         middlePanel.add(Box.createHorizontalStrut(20));
         middlePanel.add(rightPanel);
         middlePanel.add(Box.createHorizontalStrut(40));
+
+        //BOTTOM PANEL: details of selected hike
+        // TODO: add a button next to every hike name in the list
+        // TODO: when button is pressed show the hike details on this panel!
+
+        //sub panel to add padding effect
+        JPanel subTop = new JPanel();
+        subTop.setBackground(new Color(63, 110, 66));
+        subTop.setPreferredSize(new Dimension(1000, 20));
+        JPanel subBot = new JPanel();
+        subBot.setBackground(new Color(63, 110, 66));
+        subBot.setPreferredSize(new Dimension(1000, 20));
+        JPanel subRight = new JPanel();
+        subRight.setBackground(new Color(63, 110, 66));
+        subRight.setPreferredSize(new Dimension(40, 150));
+        JPanel subLeft = new JPanel();
+        subLeft.setBackground(new Color(63, 110, 66));
+        subLeft.setPreferredSize(new Dimension(40, 150));
+
+        bottomPanel.add(subTop, BorderLayout.NORTH);
+        bottomPanel.add(subBot, BorderLayout.SOUTH);
+        bottomPanel.add(subRight, BorderLayout.EAST);
+        bottomPanel.add(subLeft, BorderLayout.WEST);
+
 
         // turn the panels visible
         frame.add(topPanel, BorderLayout.NORTH);
