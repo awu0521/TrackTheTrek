@@ -29,10 +29,11 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         manager = new ManagerForGUI();
         JFrame frame = new JFrame();
         createFrame(frame);
+
+        JPanel topPanel = createTopPanel();
         
-        JPanel topPanel = new JPanel(); // for menu buttons
-        topPanel.setBackground(new Color(63, 110, 66));
-        topPanel.setLayout(new BoxLayout(topPanel, BoxLayout.Y_AXIS));
+        // JPanel middlePanel = createMiddlePanel();
+        // JPanel bottomPanel = createBottomPanel();
 
         JPanel middlePanel = new JPanel(); // to view the lists side by side
         middlePanel.setBackground(new Color(63, 110, 66));
@@ -234,6 +235,18 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         ImageIcon image = new ImageIcon(TrackTheTrekGUI.class.getResource("logo.jpg"));
         Image scaledImage = image.getImage().getScaledInstance(32, 32, Image.SCALE_SMOOTH);
         frame.setIconImage(scaledImage);
+    }
+
+    // EFFECTS: creates Top Panel
+    private JPanel createTopPanel() {
+
+        JPanel topPanel = new JPanel(); // for menu buttons
+        topPanel.setBackground(new Color(63, 110, 66));
+        topPanel.setLayout(new BoxLayout(topPanel, BoxLayout.Y_AXIS));
+
+        return topPanel;
+
+
     }
 
 
