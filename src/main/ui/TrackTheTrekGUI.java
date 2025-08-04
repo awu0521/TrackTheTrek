@@ -66,7 +66,6 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
 
     }
 
-    
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new TrackTheTrekGUI());
     }
@@ -391,24 +390,9 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
     // EFFECTS: shows pop ups to user and adds user input to wishlist.
     private void toAddW() {
         String hikeName = JOptionPane.showInputDialog(this, "Enter hike name:");
-        if (hikeName == null) {
-            return;
-        }
-
         String location = JOptionPane.showInputDialog(this, "Enter location:");
-        if (location == null) {
-            return;
-        }
-
         String lengthStr = JOptionPane.showInputDialog(this, "Enter length of hike (km):");
-        if (lengthStr == null) {
-            return;
-        }
-
         String date = JOptionPane.showInputDialog(this, "Enter planned hike date:");
-        if (date == null) {
-            return;
-        }
 
         try {
             double length = Double.parseDouble(lengthStr);
@@ -422,35 +406,15 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         }
     }
 
-
     // MODIFIES: this
     // EFFECTS: shows pop ups to user and adds user input to completed hike list.
     private void toAddC() {
 
         String hikeName = JOptionPane.showInputDialog(this, "Enter hike name:");
-        if (hikeName == null) {
-            return;
-        }
-
         String timeStr = JOptionPane.showInputDialog(this, "Enter the time it took (hrs):");
-        if (timeStr == null) {
-            return;
-        }
-
         String lengthStr = JOptionPane.showInputDialog(this, "Enter length of hike (km):");
-        if (lengthStr == null) {
-            return;
-        }
-
         String date = JOptionPane.showInputDialog(this, "Enter date hiked:");
-        if (date == null) {
-            return;
-        }
-
         String rate = JOptionPane.showInputDialog(this, "Rate your hike out of 5:");
-        if (rate == null) {
-            return;
-        }
 
         try {
             double length = Double.parseDouble(lengthStr);
@@ -488,37 +452,55 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
 
         if (choice == 0) {
 
-            String indexStr = JOptionPane.showInputDialog(this,
-                    "What is the hike number (according to the list above)?");
-            Integer index = Integer.parseInt(indexStr);
-
-            String htmlText = "<html>" + manager.getToDoHike(index).toString().replace("\n", "<br> <br>")
-                    + "</html>";
-            detailTitle = new JLabel(htmlText);
-            detailTitle.setFont(new Font("Arial", Font.BOLD, 15));
-
-            hikingDetails.removeAll();
-            hikingDetails.add(detailTitle, BorderLayout.CENTER);
-            hikingDetails.revalidate();
-            hikingDetails.repaint();
+            choice0();
 
         } else if (choice == 1) {
 
-            String indexStr = JOptionPane.showInputDialog(this,
-                    "What is the hike number (according to the list above)?");
-            Integer index = Integer.parseInt(indexStr);
-
-            String htmlText = "<html>" + manager.getCompletedHike(index).toString().replace("\n", "<br> <br>")
-                    + "</html>";
-            detailTitle = new JLabel(htmlText);
-            detailTitle.setFont(new Font("Arial", Font.BOLD, 15));
-
-            hikingDetails.removeAll();
-            hikingDetails.add(detailTitle, BorderLayout.CENTER);
-            hikingDetails.revalidate();
-            hikingDetails.repaint();
+            choice1();
 
         }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: based on user choice between two buttons => choice 0 would be to ask
+    // user what wishlist hike they want to view in detail based on the index.
+    // Displays change in the bottom panel by modifying and displaying the hike
+    // details
+    private void choice0() {
+        String indexStr = JOptionPane.showInputDialog(this,
+                "What is the hike number (according to the list above)?");
+        Integer index = Integer.parseInt(indexStr);
+
+        String htmlText = "<html>" + manager.getToDoHike(index).toString().replace("\n", "<br> <br>")
+                + "</html>";
+        detailTitle = new JLabel(htmlText);
+        detailTitle.setFont(new Font("Arial", Font.BOLD, 15));
+
+        hikingDetails.removeAll();
+        hikingDetails.add(detailTitle, BorderLayout.CENTER);
+        hikingDetails.revalidate();
+        hikingDetails.repaint();
+    }
+
+    // MODIFIES: this
+    // EFFECTS: based on user choice between two buttons => choice 1 would be to ask
+    // user what completed hike they want to view in detail based on the index.
+    // Displays change in the bottom panel by modifying and displaying the hike
+    // details
+    private void choice1() {
+        String indexStr = JOptionPane.showInputDialog(this,
+                "What is the hike number (according to the list above)?");
+        Integer index = Integer.parseInt(indexStr);
+
+        String htmlText = "<html>" + manager.getCompletedHike(index).toString().replace("\n", "<br> <br>")
+                + "</html>";
+        detailTitle = new JLabel(htmlText);
+        detailTitle.setFont(new Font("Arial", Font.BOLD, 15));
+
+        hikingDetails.removeAll();
+        hikingDetails.add(detailTitle, BorderLayout.CENTER);
+        hikingDetails.revalidate();
+        hikingDetails.repaint();
     }
 
 }
