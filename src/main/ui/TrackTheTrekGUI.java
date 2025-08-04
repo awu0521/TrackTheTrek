@@ -27,17 +27,9 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
 
     public TrackTheTrekGUI() {
         manager = new ManagerForGUI();
-        JFrame frame = new JFrame("Track The Trek");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(1000, 900);
-        frame.setVisible(true);
-
-        // Image icon
-        ImageIcon image = new ImageIcon(TrackTheTrekGUI.class.getResource("logo.jpg"));
-        Image scaledImage = image.getImage().getScaledInstance(32, 32, Image.SCALE_SMOOTH);
-        frame.setIconImage(scaledImage);
-        frame.setLayout(new BorderLayout());
-
+        JFrame frame = new JFrame();
+        createFrame(frame);
+        
         JPanel topPanel = new JPanel(); // for menu buttons
         topPanel.setBackground(new Color(63, 110, 66));
         topPanel.setLayout(new BoxLayout(topPanel, BoxLayout.Y_AXIS));
@@ -197,10 +189,10 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         hikingDetails.setBackground(new Color(105, 164, 110));
         hikingDetails.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
 
-        //when nothing is inputted yet:
+        // when nothing is inputted yet:
         hikingDetails.add(new JLabel("Nothing to view yet!"));
 
-        //image setup
+        // image setup
         imageArea = new JPanel(new BorderLayout());
         imageArea.setPreferredSize(new Dimension(350, 250));
         imageArea.setBackground(new Color(105, 164, 110));
@@ -231,10 +223,24 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
 
     }
 
-    // REQUIRES: button initialization 
+
+    // EFFECTS: initializes JFrame
+    private void createFrame(JFrame frame) {
+        frame.setTitle("Track The Trek");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(1000, 900);
+        frame.setLayout(new BorderLayout());
+
+        ImageIcon image = new ImageIcon(TrackTheTrekGUI.class.getResource("logo.jpg"));
+        Image scaledImage = image.getImage().getScaledInstance(32, 32, Image.SCALE_SMOOTH);
+        frame.setIconImage(scaledImage);
+    }
+
+
+    // REQUIRES: button initialization
     // MODIFIES: this
     // EFFECTS: creates a light gray button with a light pink text
-    //          that will invoke the ActionListener to do something to the application.
+    // that will invoke the ActionListener to do something to the application.
     private void styleButton(JButton button) {
         button.addActionListener(this);
         button.setForeground(new Color(246, 237, 243));
@@ -246,8 +252,8 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
 
     // REQUIRES: a call to ActionListener
     // MODIFIES: this
-    // EFFECTS: based on the button pressed, 
-    //          will display and manage actions based on user interactions
+    // EFFECTS: based on the button pressed,
+    // will display and manage actions based on user interactions
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == save) {
