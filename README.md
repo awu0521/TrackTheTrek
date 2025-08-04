@@ -25,3 +25,11 @@ This project can be used by the general audience such as:
 - As a user, I want to have the option to save my tracking data before I quit the application  
 - As a user, I want to have the option to load the saved data when I open the application  
 
+# Instructions for End User
+
+- You can generate the first required action related to the user story "adding multiple Xs to a Y" by clicking on "Add a hike" underneath either My Hiking Wishlist or My Completed Hikes.
+- You can generate the second required action related to the user story "adding multiple Xs to a Y" by clicking on "view a hike" to select which hike you want to see the details of (from one of the lists).
+- You can locate my visual component by opening the application and looking at the bottom left. 
+- You can save the state of my application by clicking on the "Save Progress" button at the top.
+- You can reload the state of my application by clicking on the "Load Progress" button at the top.
+
