@@ -14,6 +14,8 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
     private JButton addW;
     private JButton addC;
     private ManagerForGUI manager;
+    private DefaultListModel<String> wishlist;
+    DefaultListModel<String> completed;
 
     public TrackTheTrekGUI() {
         manager = new ManagerForGUI();
@@ -78,34 +80,60 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
 
         // Create left panel with title and list
         JPanel leftPanel = new JPanel(new BorderLayout());
+        JPanel topLeftPanel = new JPanel(new BorderLayout());
+        topLeftPanel.setBackground(new Color(246, 224, 236));
+
         JLabel title1 = new JLabel("My Hiking Wishlist", SwingConstants.CENTER);
         title1.setFont(new Font("Arial", Font.ITALIC, 16));
 
-        DefaultListModel<String> wishlist = new DefaultListModel<>();
+        addW = new JButton("Add");
+        addW.addActionListener(this);
+        addW.setBackground(Color.lightGray);
+        addW.setBorder(BorderFactory.createEtchedBorder());
+        addW.setFocusable(false);
+
+        topLeftPanel.add(title1, BorderLayout.CENTER);
+        topLeftPanel.add(addW, BorderLayout.SOUTH);
+
+        leftPanel.add(topLeftPanel, BorderLayout.NORTH);
+
+        wishlist = new DefaultListModel<>();
         JList<String> wishlistList = new JList<>(wishlist); // LIST OF WISHLIST HIKES
-
-        leftPanel.add(title1, BorderLayout.NORTH);
         JScrollPane wishlistScroll = new JScrollPane(wishlistList);
-        Color softYellow = new Color(255, 253, 208); 
+        wishlistList.setFont(new Font("Arial", Font.BOLD, 15));
+        Color softYellow = new Color(255, 253, 208);
 
-        wishlistScroll.getViewport().setBackground(softYellow); 
-        wishlistScroll.setBackground(softYellow); 
+        wishlistScroll.getViewport().setBackground(softYellow);
+        wishlistScroll.setBackground(softYellow);
         wishlistList.setBackground(softYellow);
         leftPanel.add(wishlistScroll, BorderLayout.CENTER);
         leftPanel.setBackground(new Color(246, 224, 236));
 
         // Create right panel with title and list
         JPanel rightPanel = new JPanel(new BorderLayout());
+        JPanel topRightPanel = new JPanel(new BorderLayout());
+        topRightPanel.setBackground(new Color(246, 224, 236));
+
         JLabel title2 = new JLabel("My Completed Hikes", SwingConstants.CENTER);
         title2.setFont(new Font("Arial", Font.ITALIC, 16));
 
-        DefaultListModel<String> completed = new DefaultListModel<>();
+        addC = new JButton("Add");
+        addC.addActionListener(this);
+        addC.setBackground(Color.lightGray);
+        addC.setBorder(BorderFactory.createEtchedBorder());
+        addC.setFocusable(false);
+
+        topRightPanel.add(title2, BorderLayout.CENTER);
+        topRightPanel.add(addC, BorderLayout.SOUTH);
+
+        rightPanel.add(topRightPanel, BorderLayout.NORTH);
+
+        completed = new DefaultListModel<>();
         JList<String> completedList = new JList<>(completed); // LIST OF COMPLETED HIKES
-        rightPanel.add(title2, BorderLayout.NORTH);
         JScrollPane completedScroll = new JScrollPane(completedList);
 
-        completedScroll.getViewport().setBackground(softYellow); 
-        completedScroll.setBackground(softYellow); 
+        completedScroll.getViewport().setBackground(softYellow);
+        completedScroll.setBackground(softYellow);
         completedList.setBackground(softYellow);
         rightPanel.add(completedScroll, BorderLayout.CENTER);
         rightPanel.setBackground(new Color(246, 224, 236));
@@ -132,14 +160,44 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
             } catch (FileNotFoundException e1) {
                 e1.getMessage();
             }
+        }
 
-            if (e.getSource() == load) {
-                try {
-                    manager.load();
-                } catch (IOException e1) {
-                    e1.getMessage();
+        if (e.getSource() == load) {
+            try {
+                manager.load();
+
+                for (String hikeName : manager.getWishlistNames()) {
+                    wishlist.addElement(hikeName);
                 }
+
+                for (String hikeName : manager.getCompletedNames()) {
+                    completed.addElement(hikeName);
+                }
+
+            } catch (IOException e1) {
+                e1.getMessage();
             }
+        }
+
+        if (e.getSource() == addW) {
+            String hikeName = JOptionPane.showInputDialog(this, "Enter hike name:");
+            String location = JOptionPane.showInputDialog(this, "Enter location:");
+            String lengthStr = JOptionPane.showInputDialog(this, "Enter length of hike (km):");
+            String date = JOptionPane.showInputDialog(this, "Enter planned hike date:");
+
+            try {
+                double length = Double.parseDouble(lengthStr);
+                manager.addWishlistHike(hikeName, location, length, date);
+
+                wishlist.addElement(hikeName);
+
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this, "Invalid number for length.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+
+        }
+
+        if (e.getSource() == addC) {
 
         }
 
