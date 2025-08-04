@@ -231,6 +231,10 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
 
     }
 
+    // REQUIRES: button initialization 
+    // MODIFIES: this
+    // EFFECTS: creates a light gray button with a light pink text
+    //          that will invoke the ActionListener to do something to the application.
     private void styleButton(JButton button) {
         button.addActionListener(this);
         button.setForeground(new Color(246, 237, 243));
@@ -240,6 +244,10 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         button.setFocusable(false);
     }
 
+    // REQUIRES: a call to ActionListener
+    // MODIFIES: this
+    // EFFECTS: based on the button pressed, 
+    //          will display and manage actions based on user interactions
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == save) {
@@ -378,7 +386,19 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
 
             } else if (choice == 1) {
 
-                // TODO:
+                String indexStr = JOptionPane.showInputDialog(this,
+                        "What is the hike number (according to the list above)?");
+                Integer index = Integer.parseInt(indexStr);
+
+                String htmlText = "<html>" + manager.getCompletedHike(index).toString().replace("\n", "<br> <br>")
+                        + "</html>";
+                detailTitle = new JLabel(htmlText);
+                detailTitle.setFont(new Font("Arial", Font.BOLD, 15));
+
+                hikingDetails.removeAll();
+                hikingDetails.add(detailTitle, BorderLayout.CENTER);
+                hikingDetails.revalidate();
+                hikingDetails.repaint();
 
             }
         }
