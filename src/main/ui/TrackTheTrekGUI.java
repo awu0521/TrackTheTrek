@@ -11,6 +11,8 @@ import javax.swing.*;
 public class TrackTheTrekGUI extends JFrame implements ActionListener {
     private JButton save;
     private JButton load;
+    private JButton addW;
+    private JButton addC;
     private ManagerForGUI manager;
 
     public TrackTheTrekGUI() {
@@ -31,14 +33,16 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         topPanel.setLayout(new BoxLayout(topPanel, BoxLayout.Y_AXIS));
 
         JPanel middlePanel = new JPanel(); // to view the lists side by side
-        middlePanel.setLayout(new BoxLayout(middlePanel, BoxLayout.X_AXIS)); 
+        middlePanel.setBackground(new Color(63, 110, 66));
+        middlePanel.setLayout(new BoxLayout(middlePanel, BoxLayout.X_AXIS));
 
         JPanel bottomPanel = new JPanel(); // for viewing hike details
+        // TODO: add color background and layout.
 
         // Title
         JLabel mainTitle = new JLabel("Track The Trek", SwingConstants.CENTER);
         mainTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
-        mainTitle.setFont(new Font("Arial", Font.BOLD, 45));
+        mainTitle.setFont(new Font("Arial", Font.BOLD, 60));
         mainTitle.setForeground(new Color(240, 197, 224));
         mainTitle.setBorder(BorderFactory.createEmptyBorder(20, 5, 0, 5));
 
@@ -47,8 +51,8 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         save = new JButton("Save Progress");
         save.setHorizontalTextPosition(SwingConstants.RIGHT);
         save.setIconTextGap(8);
-
         save.setPreferredSize(new Dimension(150, 30));
+        save.setBackground(new Color(246, 224, 236));
         save.addActionListener(this);
         save.setFocusable(false);
         save.setIcon(new ImageIcon(scaledSave));
@@ -58,19 +62,19 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         load = new JButton("Load Progress");
         load.setHorizontalTextPosition(SwingConstants.RIGHT);
         load.setIconTextGap(1);
-
         load.setPreferredSize(new Dimension(155, 30));
+        load.setBackground(new Color(246, 224, 236));
         load.addActionListener(this);
         load.setFocusable(false);
         load.setIcon(new ImageIcon(scaledLoad));
 
-        
         topPanel.add(mainTitle);
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
         buttonPanel.setOpaque(false);
         buttonPanel.add(save);
         buttonPanel.add(load);
         topPanel.add(buttonPanel);
+        topPanel.add(Box.createVerticalStrut(10));
 
         // Create left panel with title and list
         JPanel leftPanel = new JPanel(new BorderLayout());
@@ -81,7 +85,14 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         JList<String> wishlistList = new JList<>(wishlist); // LIST OF WISHLIST HIKES
 
         leftPanel.add(title1, BorderLayout.NORTH);
-        leftPanel.add(new JScrollPane(wishlistList), BorderLayout.CENTER);
+        JScrollPane wishlistScroll = new JScrollPane(wishlistList);
+        Color softYellow = new Color(255, 253, 208); 
+
+        wishlistScroll.getViewport().setBackground(softYellow); 
+        wishlistScroll.setBackground(softYellow); 
+        wishlistList.setBackground(softYellow);
+        leftPanel.add(wishlistScroll, BorderLayout.CENTER);
+        leftPanel.setBackground(new Color(246, 224, 236));
 
         // Create right panel with title and list
         JPanel rightPanel = new JPanel(new BorderLayout());
@@ -90,9 +101,14 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
 
         DefaultListModel<String> completed = new DefaultListModel<>();
         JList<String> completedList = new JList<>(completed); // LIST OF COMPLETED HIKES
-
         rightPanel.add(title2, BorderLayout.NORTH);
-        rightPanel.add(new JScrollPane(completedList), BorderLayout.CENTER);
+        JScrollPane completedScroll = new JScrollPane(completedList);
+
+        completedScroll.getViewport().setBackground(softYellow); 
+        completedScroll.setBackground(softYellow); 
+        completedList.setBackground(softYellow);
+        rightPanel.add(completedScroll, BorderLayout.CENTER);
+        rightPanel.setBackground(new Color(246, 224, 236));
 
         middlePanel.add(Box.createHorizontalStrut(40));
         middlePanel.add(leftPanel);
