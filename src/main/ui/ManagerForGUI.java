@@ -12,7 +12,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.List;
 
-/**
+/*
  * Manages interaction between the TrackTheTrek GUI and the model package.
  * Handles operations for adding, retrieving, and comparing hikes in both
  * the wishlist and completed hikes lists, as well as saving and loading

@@ -7,7 +7,10 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import javax.swing.*;
-import javax.swing.border.Border;
+
+/*
+ * Represents the main GUI for the TrackTheTrek application.
+ */
 
 public class TrackTheTrekGUI extends JFrame implements ActionListener {
     private JButton save;
@@ -17,6 +20,7 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
     private JButton viewDetails;
     private JLabel detailTitle;
     private JPanel hikingDetails;
+    private JPanel imageArea;
     private ManagerForGUI manager;
     private DefaultListModel<String> wishlist;
     DefaultListModel<String> completed;
@@ -45,7 +49,7 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         JPanel bottomPanel = new JPanel(); // for viewing hike details
         bottomPanel.setLayout(new BorderLayout());
         bottomPanel.setBackground(new Color(105, 164, 110));
-        bottomPanel.setPreferredSize(new Dimension(1000, 300));
+        bottomPanel.setPreferredSize(new Dimension(1000, 450));
 
         // Title
         JLabel mainTitle = new JLabel("Track The Trek", SwingConstants.CENTER);
@@ -148,8 +152,6 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         middlePanel.add(Box.createHorizontalStrut(40));
 
         // BOTTOM PANEL: details of selected hike
-        // TODO: add a button next to every hike name in the list
-        // TODO: when button is pressed show the hike details on this panel!
 
         // sub panel to add padding effect
         JPanel subTop = new JPanel();
@@ -190,15 +192,27 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         // viewing details area
 
         hikingDetails = new JPanel(new BorderLayout());
-        hikingDetails.setPreferredSize(new Dimension(350, 250)); 
+        hikingDetails.setPreferredSize(new Dimension(350, 250));
         subCenter.add(hikingDetails, BorderLayout.EAST);
         hikingDetails.setBackground(new Color(105, 164, 110));
         hikingDetails.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
 
+        //when nothing is inputted yet:
+        hikingDetails.add(new JLabel("Nothing to view yet!"));
 
-        JPanel imageArea = new JPanel(new BorderLayout());
+        //image setup
+        imageArea = new JPanel(new BorderLayout());
+        imageArea.setPreferredSize(new Dimension(350, 250));
         imageArea.setBackground(new Color(105, 164, 110));
-        subCenter.add(imageArea, BorderLayout.WEST);
+        imageArea.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
+        subCenter.add(imageArea, BorderLayout.CENTER);
+
+        // create image
+        ImageIcon hikingIcon = new ImageIcon(TrackTheTrekGUI.class.getResource("hike.jpg"));
+        Image scaled = hikingIcon.getImage().getScaledInstance(500, 300, Image.SCALE_SMOOTH);
+        JLabel imageLabel = new JLabel(new ImageIcon(scaled));
+
+        imageArea.add(imageLabel, BorderLayout.CENTER);
 
         // add button for user to click and choose what hike they want to see
         viewDetails = new JButton("view a hike");
@@ -317,7 +331,7 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
 
             try {
                 double length = Double.parseDouble(lengthStr);
-                double time = Double.parseDouble(lengthStr);
+                double time = Double.parseDouble(timeStr);
                 int rating = Integer.parseInt(rate);
                 manager.addCompletedHike(hikeName, time, length, date, rating);
                 String hike = manager.getIndexC(date, hikeName) + ". " + hikeName;
@@ -352,16 +366,19 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
                         "What is the hike number (according to the list above)?");
                 Integer index = Integer.parseInt(indexStr);
 
-                String htmlText = "<html>" + manager.getToDoHike(index).toString().replace("\n", "<br> <br>") + "</html>";
+                String htmlText = "<html>" + manager.getToDoHike(index).toString().replace("\n", "<br> <br>")
+                        + "</html>";
                 detailTitle = new JLabel(htmlText);
                 detailTitle.setFont(new Font("Arial", Font.BOLD, 15));
 
                 hikingDetails.removeAll();
-                hikingDetails.add(detailTitle, BorderLayout.NORTH);
+                hikingDetails.add(detailTitle, BorderLayout.CENTER);
                 hikingDetails.revalidate();
                 hikingDetails.repaint();
 
             } else if (choice == 1) {
+
+                // TODO:
 
             }
         }
