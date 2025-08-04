@@ -7,12 +7,14 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import javax.swing.*;
+import javax.swing.border.Border;
 
 public class TrackTheTrekGUI extends JFrame implements ActionListener {
     private JButton save;
     private JButton load;
     private JButton addW;
     private JButton addC;
+    private JButton viewDetails;
     private ManagerForGUI manager;
     private DefaultListModel<String> wishlist;
     DefaultListModel<String> completed;
@@ -169,18 +171,28 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         // bottom panel details
 
         // title for bottom panel
-        JPanel subCenter = new JPanel();
-        subCenter.setLayout(new BorderLayout());
+        JPanel subCenter = new JPanel(new BorderLayout());
         subCenter.setBackground(new Color(105, 164, 110));
+
+        JPanel subCenterTop = new JPanel();
+        subCenter.add(subCenterTop, BorderLayout.NORTH);
+        subCenterTop.setLayout(new BoxLayout(subCenterTop, BoxLayout.Y_AXIS));
+        subCenterTop.setBackground(new Color(105, 164, 110));
+
         bottomPanel.add(subCenter, BorderLayout.CENTER);
-        JLabel hikeDetails = new JLabel(" Hike Details!", SwingConstants.LEFT);
-        hikeDetails.setFont(new Font("Arial", Font.BOLD, 20));
+        JLabel hikeDetails = new JLabel(" Hike Details!");
+        hikeDetails.setFont(new Font("Arial", Font.BOLD, 30));
         hikeDetails.setForeground(softYellow);
-        hikeDetails.setBorder(
-                BorderFactory.createCompoundBorder(
-                        BorderFactory.createDashedBorder(softYellow),
-                        BorderFactory.createEmptyBorder(10, 10, 10, 10))); // to make both padding and the dashed border
-        subCenter.add(hikeDetails, BorderLayout.NORTH);
+        hikeDetails.setBorder(BorderFactory.createEmptyBorder(10, 10, 0, 10));
+
+        // add button for user to click and choose what hike they want to see
+        viewDetails = new JButton("view a hike");
+        styleButton(viewDetails);
+
+        hikeDetails.setAlignmentX(Component.CENTER_ALIGNMENT);
+        viewDetails.setAlignmentX(Component.CENTER_ALIGNMENT);
+        subCenterTop.add(hikeDetails);
+        subCenterTop.add(viewDetails);
 
         // turn the panels visible
         frame.add(topPanel, BorderLayout.NORTH);
@@ -301,6 +313,33 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
                 JOptionPane.showMessageDialog(this, "Invalid number for length.", "Error", JOptionPane.ERROR_MESSAGE);
             }
 
+        }
+
+        if (e.getSource() == viewDetails) {
+            String[] options = { "Completed Hike", "Wishlist Hike" };
+            int choice = JOptionPane.showOptionDialog(
+                    this,
+                    "What type of hike do you want to view?",
+                    "Select Hike Type",
+                    JOptionPane.DEFAULT_OPTION,
+                    JOptionPane.QUESTION_MESSAGE,
+                    null,
+                    options,
+                    options[0]);
+
+            if (choice == JOptionPane.CLOSED_OPTION) {
+                return; 
+            }
+
+            if (choice == 0) {
+                // chose "Completed Hike"
+
+
+
+            } else if (choice == 1) {
+                // chose "Wishlist Hike"
+
+            }
         }
 
     }
