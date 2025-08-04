@@ -8,6 +8,8 @@ import java.io.IOException;
 
 import javax.swing.*;
 
+import model.ToDoHike;
+
 public class TrackTheTrekGUI extends JFrame implements ActionListener {
     private JButton save;
     private JButton load;
@@ -131,6 +133,7 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         completed = new DefaultListModel<>();
         JList<String> completedList = new JList<>(completed); // LIST OF COMPLETED HIKES
         JScrollPane completedScroll = new JScrollPane(completedList);
+        completedList.setFont(new Font("Arial", Font.BOLD, 15));
 
         completedScroll.getViewport().setBackground(softYellow);
         completedScroll.setBackground(softYellow);
@@ -164,6 +167,8 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
 
         if (e.getSource() == load) {
             try {
+                wishlist.clear();
+                completed.clear();
                 manager.load();
 
                 for (String hikeName : manager.getWishlistNames()) {
@@ -181,15 +186,31 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
 
         if (e.getSource() == addW) {
             String hikeName = JOptionPane.showInputDialog(this, "Enter hike name:");
+            if (hikeName == null) {
+                return;
+            }
+
             String location = JOptionPane.showInputDialog(this, "Enter location:");
+            if (location == null) {
+                return;
+            }
+
             String lengthStr = JOptionPane.showInputDialog(this, "Enter length of hike (km):");
+            if (lengthStr == null) { 
+                return; 
+            }
+
             String date = JOptionPane.showInputDialog(this, "Enter planned hike date:");
+            if (date == null) {
+                return;
+            }
 
             try {
                 double length = Double.parseDouble(lengthStr);
                 manager.addWishlistHike(hikeName, location, length, date);
+                String hike = manager.getIndexW(date, hikeName) + ". " + hikeName;
 
-                wishlist.addElement(hikeName);
+                wishlist.addElement(hike);
 
             } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(this, "Invalid number for length.", "Error", JOptionPane.ERROR_MESSAGE);
@@ -198,6 +219,43 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         }
 
         if (e.getSource() == addC) {
+             String hikeName = JOptionPane.showInputDialog(this, "Enter hike name:");
+            if (hikeName == null) {
+                return;
+            }
+
+            String timeStr = JOptionPane.showInputDialog(this, "Enter the time it took (hrs):");
+            if (timeStr == null) {
+                return;
+            }
+
+            String lengthStr = JOptionPane.showInputDialog(this, "Enter length of hike (km):");
+            if (lengthStr == null) { 
+                return; 
+            }
+
+            String date = JOptionPane.showInputDialog(this, "Enter date hiked:");
+            if (date == null) {
+                return;
+            }
+
+            String rate = JOptionPane.showInputDialog(this, "Rate your hike out of 5:");
+            if (rate == null) {
+                return;
+            }
+
+            try {
+                double length = Double.parseDouble(lengthStr);
+                double time = Double.parseDouble(lengthStr);
+                int rating = Integer.parseInt(rate);
+                manager.addCompletedHike(hikeName, time, length, date, rating);
+                String hike = manager.getIndexC(date, hikeName) + ". " + hikeName;
+
+                completed.addElement(hike);
+
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this, "Invalid number for length.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
 
         }
 

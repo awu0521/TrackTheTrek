@@ -6,27 +6,26 @@ import persistence.Writable;
 
 /* Represents a wishlist hiking trail having a hike name, rating, trail length, location name and a future date */
 public class ToDoHike implements Writable {
-    
-    private static int nextHikeId = 1; // tracks hike so user can refer back to it if they wish 
+
+    private static int nextHikeId = 1; // tracks hike so user can refer back to it if they wish
     private int id; // hike id
     private String name; // name of hike
     private String location; // location name of hike
     private double length; // hike length in km
     private String date; // date of when user would like to hike
 
-
     /*
      * REQUIRES: hikeName to have > 0 in string length, dateSet having a future date
      * EFFECTS: hike id is a positive integer not assigned to any other hike;
-     *          name is set to hikeName; location is set to locationName; 
-     *          length is set to hikeLength; date is set to dateSet.
+     * name is set to hikeName; location is set to locationName;
+     * length is set to hikeLength; date is set to dateSet.
      */
     public ToDoHike(String hikeName, String locationName, double hikeLength, String dateSet) {
         this.id = nextHikeId; // assigns hike id
         nextHikeId++; // next hike that user adds will be updated
         this.name = hikeName;
         location = locationName;
-        length = hikeLength; 
+        length = hikeLength;
         date = dateSet;
     }
 
@@ -39,7 +38,7 @@ public class ToDoHike implements Writable {
     }
 
     public String getName() {
-        return name; 
+        return name;
     }
 
     public String getLocation() {
@@ -60,14 +59,15 @@ public class ToDoHike implements Writable {
     @Override
     public String toString() {
         String newline = System.lineSeparator();
-        return "Hike: " + name + newline + "Location: " + location 
-            + newline + "Length: " + length + " km" + newline + "Date set to hike: " + date;
+        return "Hike: " + name + newline + "Location: " + location
+                + newline + "Length: " + length + " km" + newline + "Date set to hike: " + date;
 
     }
 
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
+        json.put("id", id);
         json.put("date", date);
         json.put("length", length);
         json.put("location", location);

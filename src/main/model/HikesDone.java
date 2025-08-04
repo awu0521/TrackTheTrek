@@ -35,6 +35,15 @@ public class HikesDone implements Writable {
         return null;
     }
 
+    public int getIndex(String date, String name) {
+        for (CompletedHike h: hikesD) {
+            if (h.getDate().equals(date) && h.getName().equals(name)) {
+                return h.getId();
+            }
+        }
+        return 0;
+    }
+
     // EFFECTS: returns list name
     public String getName() {
         return this.name;

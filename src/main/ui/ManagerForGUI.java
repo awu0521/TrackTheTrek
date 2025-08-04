@@ -56,6 +56,14 @@ public class ManagerForGUI {
         return hikesW.getHike(index);
     }
 
+    public int getIndexW(String date, String name) {
+        return hikesW.getIndex(date, name);
+    }
+
+    public int getIndexC(String date, String name) {
+        return hikesC.getIndex(date, name);
+    }
+
     public CompletedHike getCompletedHike(String name) {
         return hikesC.getHike(name);
     }
@@ -78,6 +86,8 @@ public class ManagerForGUI {
     }
 
     public void load() throws IOException {
+        ToDoHike.resetNextId(); 
+        CompletedHike.resetNextId(); 
         hikesW = jsonReaderW.readW();
         hikesC = jsonReaderD.readD();
     }

@@ -37,6 +37,7 @@ public class CompletedHike implements Writable {
 
     }
 
+    
     public int getId() {
         return id;
     }

@@ -22,6 +22,15 @@ public class Wishlist implements Writable {
 
     }
 
+    public int getIndex(String date, String name) {
+        for (ToDoHike h: hikesW) {
+            if (h.getDate().equals(date) && h.getName().equals(name)) {
+                return h.getId();
+            }
+        }
+        return 0;
+    }
+
     // MODIFIES: this
     // EFFECTS: inserts a future hike into the list of hikes to complete
     public void addHike(ToDoHike h) {
@@ -36,6 +45,15 @@ public class Wishlist implements Writable {
     // EFFECTS: returns name of wishlist
     public String getName() {
         return this.name;
+    }
+
+    public List<ToDoHike> getHikes() {
+        List<ToDoHike> hikes = new ArrayList<>();
+        for (ToDoHike h: hikesW) {
+            hikes.add(h);
+        }
+
+        return hikes;
     }
 
     // REQUIRES: non empty list
