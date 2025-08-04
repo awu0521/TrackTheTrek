@@ -8,8 +8,6 @@ import java.io.IOException;
 
 import javax.swing.*;
 
-import model.ToDoHike;
-
 public class TrackTheTrekGUI extends JFrame implements ActionListener {
     private JButton save;
     private JButton load;
@@ -47,7 +45,7 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         JLabel mainTitle = new JLabel("Track The Trek", SwingConstants.CENTER);
         mainTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
         mainTitle.setFont(new Font("Arial", Font.BOLD, 60));
-        mainTitle.setForeground(new Color(240, 197, 224));
+        mainTitle.setForeground(new Color(222, 153, 197));
         mainTitle.setBorder(BorderFactory.createEmptyBorder(20, 5, 0, 5));
 
         ImageIcon saveIcon = new ImageIcon(TrackTheTrekGUI.class.getResource("save.png"));
@@ -88,13 +86,11 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         JLabel title1 = new JLabel("My Hiking Wishlist", SwingConstants.CENTER);
         title1.setFont(new Font("Arial", Font.ITALIC, 16));
 
-        addW = new JButton("Add");
-        addW.addActionListener(this);
-        addW.setBackground(Color.lightGray);
-        addW.setBorder(BorderFactory.createEtchedBorder());
-        addW.setFocusable(false);
+        addW = new JButton("Add a hike");
+        styleButton(addW);
 
-        topLeftPanel.add(title1, BorderLayout.CENTER);
+        title1.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 0));
+        topLeftPanel.add(title1, BorderLayout.NORTH);
         topLeftPanel.add(addW, BorderLayout.SOUTH);
 
         leftPanel.add(topLeftPanel, BorderLayout.NORTH);
@@ -111,7 +107,7 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         leftPanel.add(wishlistScroll, BorderLayout.CENTER);
         leftPanel.setBackground(new Color(246, 224, 236));
 
-        // Create right panel with title and list
+        // Create right panel with title, button and list
         JPanel rightPanel = new JPanel(new BorderLayout());
         JPanel topRightPanel = new JPanel(new BorderLayout());
         topRightPanel.setBackground(new Color(246, 224, 236));
@@ -119,12 +115,10 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         JLabel title2 = new JLabel("My Completed Hikes", SwingConstants.CENTER);
         title2.setFont(new Font("Arial", Font.ITALIC, 16));
 
-        addC = new JButton("Add");
-        addC.addActionListener(this);
-        addC.setBackground(Color.lightGray);
-        addC.setBorder(BorderFactory.createEtchedBorder());
-        addC.setFocusable(false);
+        addC = new JButton("Add a hike");
+        styleButton(addC);
 
+        title2.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 0));
         topRightPanel.add(title2, BorderLayout.CENTER);
         topRightPanel.add(addC, BorderLayout.SOUTH);
 
@@ -153,6 +147,15 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         frame.add(bottomPanel, BorderLayout.SOUTH);
         frame.setVisible(true);
 
+    }
+
+    private void styleButton(JButton button) {
+        button.addActionListener(this);
+        button.setForeground(new Color(246, 237, 243));
+        button.setFont(new Font("Arial", Font.BOLD, 12));
+        button.setBackground(Color.lightGray);
+        button.setBorder(BorderFactory.createEtchedBorder());
+        button.setFocusable(false);
     }
 
     @Override
@@ -196,8 +199,8 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
             }
 
             String lengthStr = JOptionPane.showInputDialog(this, "Enter length of hike (km):");
-            if (lengthStr == null) { 
-                return; 
+            if (lengthStr == null) {
+                return;
             }
 
             String date = JOptionPane.showInputDialog(this, "Enter planned hike date:");
@@ -219,7 +222,7 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         }
 
         if (e.getSource() == addC) {
-             String hikeName = JOptionPane.showInputDialog(this, "Enter hike name:");
+            String hikeName = JOptionPane.showInputDialog(this, "Enter hike name:");
             if (hikeName == null) {
                 return;
             }
@@ -230,8 +233,8 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
             }
 
             String lengthStr = JOptionPane.showInputDialog(this, "Enter length of hike (km):");
-            if (lengthStr == null) { 
-                return; 
+            if (lengthStr == null) {
+                return;
             }
 
             String date = JOptionPane.showInputDialog(this, "Enter date hiked:");
