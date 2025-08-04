@@ -251,6 +251,8 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         bottomPanel.add(subLeft, BorderLayout.WEST);
     }
 
+    // MODIFIES: this
+    // EFFECTS: creates Panels and ImageIcon for the bottom panel
     private void createHikingDetailPanel() {
 
         createSubCenter();
@@ -290,6 +292,7 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         subCenterTop.add(viewDetails);
     }
 
+    // EFFECTS: creates sub JPanels for bottom panel
     private void createSubCenter() {
         subCenter = new JPanel(new BorderLayout());
         subCenter.setBackground(new Color(105, 164, 110));
@@ -371,7 +374,8 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
             }
 
         } catch (IOException e1) {
-            e1.getMessage();
+            JOptionPane.showMessageDialog(this, "Failed to load data: " + e1.getMessage(),
+                    "Load Error", JOptionPane.ERROR_MESSAGE);
         }
 
     }
@@ -382,7 +386,8 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         try {
             manager.save();
         } catch (FileNotFoundException e1) {
-            e1.getMessage();
+            JOptionPane.showMessageDialog(this, "Failed to save data: " + e1.getMessage(),
+                    "Save Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
