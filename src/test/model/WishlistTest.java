@@ -23,6 +23,24 @@ public class WishlistTest {
     }
 
     @Test
+    void getIndexExactMatchTest() {
+        hikesW.addHike(hike1);
+        assertEquals(hike1.getId(), hikesW.getIndex("2025-07-14", "Central Park"));
+    }
+
+    @Test
+    void getIndexOnlyDateMatchTest() {
+        hikesW.addHike(hike1);
+        assertEquals(0, hikesW.getIndex("2025-07-14", "WrongName Test"));
+    }
+
+    @Test
+    void getIndexNoMatchTest() {
+        hikesW.addHike(hike1);
+        assertEquals(0, hikesW.getIndex("2024-01-01", "Central Park"));
+    }
+
+    @Test
     void getHikeNames() {
         hikesW.addHike(hike1);
         hikesW.addHike(hike2);
@@ -30,6 +48,16 @@ public class WishlistTest {
         namesTest.add("1. Central Park");
         namesTest.add("2. Mount Seymour");
         assertEquals(namesTest, hikesW.getHikeNames());
+    }
+
+    @Test
+    void getHikesTest() {
+        hikesW.addHike(hike1);
+        hikesW.addHike(hike2);
+        List<ToDoHike> result = hikesW.getHikes();
+        assertEquals(2, result.size());
+        assertEquals(hike1, result.get(0));
+        assertEquals(hike2, result.get(1));
     }
 
     @Test

@@ -37,8 +37,8 @@ public class HikesDoneTest {
 
     @Test
     void getHikeTest() {
-        hikesD.addHike(hike1); 
-        hikesD.addHike(hike2); 
+        hikesD.addHike(hike1);
+        hikesD.addHike(hike2);
         assertEquals(hike1, hikesD.getHike(hike1.getName()));
         assertEquals(hike2, hikesD.getHike(hike2.getName()));
     }
@@ -53,6 +53,44 @@ public class HikesDoneTest {
     void getHikeNameTest() {
         hikesD.addHike(hike1);
         assertEquals(hike1, hikesD.getHike("Grouse Grind"));
+    }
+
+    @Test
+    void getHikeByIdTest() {
+        hikesD.addHike(hike1);
+        hikesD.addHike(hike2);
+        assertEquals(hike1, hikesD.getHike(hike1.getId()));
+        assertEquals(hike2, hikesD.getHike(hike2.getId()));
+    }
+
+    @Test
+    void getHikeByInvalidIdTest() {
+        hikesD.addHike(hike1);
+        assertEquals(null, hikesD.getHike(999)); // ID that doesn't exist
+    }
+
+    @Test
+    void getIndexValidTest() {
+        hikesD.addHike(hike1);
+        assertEquals(hike1.getId(), hikesD.getIndex(hike1.getDate(), hike1.getName()));
+    }
+
+    @Test
+    void getIndexInvalidTest() {
+        hikesD.addHike(hike1);
+        assertEquals(0, hikesD.getIndex("2025-01-01", "NotRealHike"));
+    }
+
+    @Test
+    void getIndexDateMatchOnlyTest() {
+        hikesD.addHike(hike1);
+        int index = hikesD.getIndex("2025-07-01", "WrongNameTest");
+        assertEquals(0, index); 
+    }
+
+    @Test
+    void getNameTest() {
+        assertEquals("My completed hikes", hikesD.getName());
     }
 
     @Test
@@ -80,16 +118,30 @@ public class HikesDoneTest {
         assertEquals(false, hikesD.findHikeByName("G Grind"));
     }
 
-
     @Test
     void getHikeWrongNameTest() {
         hikesD.addHike(hike1);
         assertEquals(null, hikesD.getHike("Wrong Name"));
     }
 
-    @Test 
+    @Test
+    void getHikeNamesTest() {
+        hikesD.addHike(hike1);
+        hikesD.addHike(hike2);
+        var names = hikesD.getHikeNames();
+        assertEquals(2, names.size());
+        assertEquals(hike1.getId() + ". " + hike1.getName(), names.get(0));
+        assertEquals(hike2.getId() + ". " + hike2.getName(), names.get(1));
+    }
+
+    @Test
+    void getHikeNamesEmptyTest() {
+        assertTrue(hikesD.getHikeNames().isEmpty());
+    }
+
+    @Test
     void addHikeTest() {
-        hikesD.addHike(hike1); 
+        hikesD.addHike(hike1);
         assertTrue(isAdded());
     }
 
@@ -102,12 +154,12 @@ public class HikesDoneTest {
         }
     }
 
-    @Test 
+    @Test
     void addHikeInvalidTest() {
         assertFalse(isAdded());
     }
 
-    @Test 
+    @Test
     void totalAvgPaceTest() {
         hikesD.addHike(hike1);
         hikesD.addHike(hike2);
@@ -119,6 +171,5 @@ public class HikesDoneTest {
     void totalAvgPaceEmptyTest() {
         assertEquals(0.0, hikesD.totalAvgPace());
     }
-
 
 }
