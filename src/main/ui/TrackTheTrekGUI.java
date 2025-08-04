@@ -31,47 +31,12 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         createFrame(frame);
 
         JPanel topPanel = createTopPanel();
-        
-        // JPanel middlePanel = createMiddlePanel();
-        // JPanel bottomPanel = createBottomPanel();
+        JPanel middlePanel = createMiddlePanel();
+        JPanel bottomPanel = createBottomPanel();
 
-        JPanel middlePanel = new JPanel(); // to view the lists side by side
-        middlePanel.setBackground(new Color(63, 110, 66));
-        middlePanel.setLayout(new BoxLayout(middlePanel, BoxLayout.X_AXIS));
-
-        JPanel bottomPanel = new JPanel(); // for viewing hike details
-        bottomPanel.setLayout(new BorderLayout());
-        bottomPanel.setBackground(new Color(105, 164, 110));
-        bottomPanel.setPreferredSize(new Dimension(1000, 450));
-
-        // Title
-        JLabel mainTitle = new JLabel("Track The Trek", SwingConstants.CENTER);
-        mainTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
-        mainTitle.setFont(new Font("Arial", Font.BOLD, 60));
-        mainTitle.setForeground(new Color(222, 153, 197));
-        mainTitle.setBorder(BorderFactory.createEmptyBorder(20, 5, 0, 5));
-
-        ImageIcon saveIcon = new ImageIcon(TrackTheTrekGUI.class.getResource("save.png"));
-        Image scaledSave = saveIcon.getImage().getScaledInstance(20, 20, Image.SCALE_SMOOTH);
-        save = new JButton("Save Progress");
-        save.setHorizontalTextPosition(SwingConstants.RIGHT);
-        save.setIconTextGap(8);
-        save.setPreferredSize(new Dimension(150, 30));
-        save.setBackground(new Color(246, 224, 236));
-        save.addActionListener(this);
-        save.setFocusable(false);
-        save.setIcon(new ImageIcon(scaledSave));
-
-        ImageIcon loadIcon = new ImageIcon(TrackTheTrekGUI.class.getResource("load.png"));
-        Image scaledLoad = loadIcon.getImage().getScaledInstance(30, 30, Image.SCALE_SMOOTH);
-        load = new JButton("Load Progress");
-        load.setHorizontalTextPosition(SwingConstants.RIGHT);
-        load.setIconTextGap(1);
-        load.setPreferredSize(new Dimension(155, 30));
-        load.setBackground(new Color(246, 224, 236));
-        load.addActionListener(this);
-        load.setFocusable(false);
-        load.setIcon(new ImageIcon(scaledLoad));
+        JLabel mainTitle = createMainTitle();
+        saveIcon();
+        loadIcon();
 
         topPanel.add(mainTitle);
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
@@ -248,6 +213,74 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
 
 
     }
+
+
+    // EFFECTS: creates Middle Panel
+    private JPanel createMiddlePanel() {
+
+        JPanel middlePanel = new JPanel(); // to view the lists side by side
+        middlePanel.setBackground(new Color(63, 110, 66));
+        middlePanel.setLayout(new BoxLayout(middlePanel, BoxLayout.X_AXIS));
+
+        return middlePanel;
+
+    }
+
+    //EFFECTS: creates Bottom Panel
+    private JPanel createBottomPanel() {
+        
+        JPanel bottomPanel = new JPanel(); // for viewing hike details
+        bottomPanel.setLayout(new BorderLayout());
+        bottomPanel.setBackground(new Color(105, 164, 110));
+        bottomPanel.setPreferredSize(new Dimension(1000, 450));
+
+        return bottomPanel;
+    }
+
+    // EFFECTS: creates main title for application
+    private JLabel createMainTitle() {
+        // Title
+        JLabel mainTitle = new JLabel("Track The Trek", SwingConstants.CENTER);
+        mainTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
+        mainTitle.setFont(new Font("Arial", Font.BOLD, 60));
+        mainTitle.setForeground(new Color(222, 153, 197));
+        mainTitle.setBorder(BorderFactory.createEmptyBorder(20, 5, 0, 5));
+
+        return mainTitle;
+    }
+
+    // EFFECTS: creates save button with icon, saves the progress
+    private void saveIcon() {
+        ImageIcon saveIcon = new ImageIcon(TrackTheTrekGUI.class.getResource("save.png"));
+        Image scaledSave = saveIcon.getImage().getScaledInstance(20, 20, Image.SCALE_SMOOTH);
+        save = new JButton("Save Progress");
+        save.setHorizontalTextPosition(SwingConstants.RIGHT);
+        save.setIconTextGap(8);
+        save.setPreferredSize(new Dimension(150, 30));
+        save.setBackground(new Color(246, 224, 236));
+        save.addActionListener(this);
+        save.setFocusable(false);
+        save.setIcon(new ImageIcon(scaledSave));
+    }
+
+    // EFFECTS: creates load icon and button, loads the progress that was saved
+
+    private void loadIcon() {
+        ImageIcon loadIcon = new ImageIcon(TrackTheTrekGUI.class.getResource("load.png"));
+        Image scaledLoad = loadIcon.getImage().getScaledInstance(30, 30, Image.SCALE_SMOOTH);
+        load = new JButton("Load Progress");
+        load.setHorizontalTextPosition(SwingConstants.RIGHT);
+        load.setIconTextGap(1);
+        load.setPreferredSize(new Dimension(155, 30));
+        load.setBackground(new Color(246, 224, 236));
+        load.addActionListener(this);
+        load.setFocusable(false);
+        load.setIcon(new ImageIcon(scaledLoad));
+    }
+
+
+
+
 
 
     // REQUIRES: button initialization
