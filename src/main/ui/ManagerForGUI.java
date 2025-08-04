@@ -71,8 +71,8 @@ public class ManagerForGUI {
         return hikesC.getIndex(date, name);
     }
 
-    public CompletedHike getCompletedHike(String name) {
-        return hikesC.getHike(name);
+    public CompletedHike getCompletedHike(int index) {
+        return hikesC.getHike(index);
     }
 
     public String compareHikes(String name1, String name2) {

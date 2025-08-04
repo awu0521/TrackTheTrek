@@ -35,6 +35,17 @@ public class HikesDone implements Writable {
         return null;
     }
 
+    // EFFECTS: returns a hike by index number, returns null if hike is not found in list
+    public CompletedHike getHike(int index) {
+        for (CompletedHike h: hikesD) {
+            if (h.getId() == (index)) {
+                return h;
+            }
+        }
+
+        return null;
+    }
+
     public int getIndex(String date, String name) {
         for (CompletedHike h: hikesD) {
             if (h.getDate().equals(date) && h.getName().equals(name)) {
