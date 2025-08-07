@@ -77,6 +77,7 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         SwingUtilities.invokeLater(() -> new TrackTheTrekGUI());
     }
 
+    // EFFECTS: creates WindowListener for actions to display Event Logs.
     private WindowListener createWindow() {
         return new WindowAdapter() {
             @Override
@@ -99,6 +100,7 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         frame.setVisible(true);
     }
 
+    //EFFECTS: helper for printing logs onto console
     private void printEventLog() {
         for (model.Event e : EventLog.getInstance()) {
             System.out.println(e.toString());
