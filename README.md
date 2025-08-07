@@ -56,3 +56,9 @@ This project can be used by the general audience such as:
 - Viewed a wishlist hike details for: Grouse
 - Thu Aug 07 03:28:03 PDT 2025
 - Viewed a completed hike details for: Mt. Everest
+
+# Phase 4: Task 3
+
+One refactoring I would apply to improve my project is the introduction of an abstract class to eliminate duplication in the current class hierarchy. As shown in the UML diagram, the HikesDone and Wishlist classes share very similar structure and behavior. Both act as a place for different types of hikes (CompletedHike and ToDoHike), and much of their logic implemented overlaps. 
+
+Introducing an abstract superclass (such as HikeList) would help since HikesDone and Wishlist can extend from it. This refactoring is important because it reduces code duplication, and results in cleaner design and readability.
