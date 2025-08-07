@@ -21,6 +21,7 @@ public class ToDoHike implements Writable {
      * length is set to hikeLength; date is set to dateSet.
      */
     public ToDoHike(String hikeName, String locationName, double hikeLength, String dateSet) {
+        EventLog.getInstance().logEvent(new Event("Made a wishlist hike named: " + hikeName));
         this.id = nextHikeId; // assigns hike id
         nextHikeId++; // next hike that user adds will be updated
         this.name = hikeName;
@@ -58,6 +59,8 @@ public class ToDoHike implements Writable {
      */
     @Override
     public String toString() {
+        EventLog.getInstance().logEvent(new Event("Viewed a wishlist hike details for: " + this.name));
+
         return "Hike: " + name + "\n" + "Location: " + location
                 + "\n" + "Length: " + length + " km" + "\n" + "Date set to hike: " + date;
 

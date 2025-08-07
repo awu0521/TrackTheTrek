@@ -3,10 +3,15 @@ package ui;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import javax.swing.*;
+
+import model.EventLog;
 
 /*
  * Represents the main GUI for the TrackTheTrek application.
@@ -14,6 +19,7 @@ import javax.swing.*;
 
 public class TrackTheTrekGUI extends JFrame implements ActionListener {
     private static final Color LIGHT_YELLOW = new Color(255, 253, 208);
+    private JFrame frame;
     private JButton save;
     private JButton load;
     private JButton addW;
@@ -34,20 +40,22 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
     private JPanel subBot;
     private JPanel subRight;
     private JPanel subLeft;
+    private JLabel mainTitle;
     private ManagerForGUI manager;
     private DefaultListModel<String> wishlist;
     private DefaultListModel<String> completed;
 
     public TrackTheTrekGUI() {
         manager = new ManagerForGUI();
-        JFrame frame = new JFrame();
-        createFrame(frame);
+        createFrame();
+
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        frame.addWindowListener(createWindow());
 
         createTopPanel();
-        JLabel mainTitle = createMainTitle();
+        createMainTitle();
         saveIcon();
         loadIcon();
-        topPanel.add(mainTitle);
         addButtonPanel();
 
         createMiddlePanel();
@@ -62,7 +70,6 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         frame.add(topPanel, BorderLayout.NORTH);
         frame.add(middlePanel, BorderLayout.CENTER);
         frame.add(bottomPanel, BorderLayout.SOUTH);
-        frame.setVisible(true);
 
     }
 
@@ -70,16 +77,35 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
         SwingUtilities.invokeLater(() -> new TrackTheTrekGUI());
     }
 
+    private WindowListener createWindow() {
+        return new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                printEventLog();
+            }
+        };
+    }
+
     // EFFECTS: initializes JFrame
-    private void createFrame(JFrame frame) {
+    private void createFrame() {
+        frame = new JFrame();
         frame.setTitle("Track The Trek");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(1000, 900);
         frame.setLayout(new BorderLayout());
 
         ImageIcon image = new ImageIcon(TrackTheTrekGUI.class.getResource("logo.jpg"));
         Image scaledImage = image.getImage().getScaledInstance(32, 32, Image.SCALE_SMOOTH);
         frame.setIconImage(scaledImage);
+        frame.setVisible(true);
+    }
+
+    private void printEventLog() {
+        for (model.Event e : EventLog.getInstance()) {
+            System.out.println(e.toString());
+        }
+
+        frame.dispose();
+        System.exit(0);
     }
 
     // EFFECTS: creates Top Panel
@@ -119,15 +145,14 @@ public class TrackTheTrekGUI extends JFrame implements ActionListener {
     }
 
     // EFFECTS: creates main title for application
-    private JLabel createMainTitle() {
+    private void createMainTitle() {
         // Title
-        JLabel mainTitle = new JLabel("Track The Trek", SwingConstants.CENTER);
+        mainTitle = new JLabel("Track The Trek", SwingConstants.CENTER);
         mainTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
         mainTitle.setFont(new Font("Arial", Font.BOLD, 60));
         mainTitle.setForeground(new Color(222, 153, 197));
         mainTitle.setBorder(BorderFactory.createEmptyBorder(20, 5, 0, 5));
-
-        return mainTitle;
+        topPanel.add(mainTitle);
     }
 
     // EFFECTS: creates save button with icon, saves the progress

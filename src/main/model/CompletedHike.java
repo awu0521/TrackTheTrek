@@ -27,6 +27,7 @@ public class CompletedHike implements Writable {
      *          length is set to hikeLength; date is set to dateHiked, rating is set to rateHike
      */
     public CompletedHike(String hikeName, double hikeTime, double hikeLength, String dateHiked, int rateHike) {
+        EventLog.getInstance().logEvent(new Event("Made a completed hike named: " + hikeName));
         this.id = nextHikeId; // assigns hike id
         nextHikeId++; // next hike that user adds will be updated
         this.name = hikeName;
@@ -72,6 +73,8 @@ public class CompletedHike implements Writable {
     @Override
     public String toString() {
         String newline = System.lineSeparator();
+        EventLog.getInstance().logEvent(new Event("Viewed a completed hike details for: " + this.name));
+
         return "Completed hike name: " + name + newline + "Time it took to hike: " + time 
             + newline + "Length: " + length + newline + "Date hiked: " + date + newline
             + "Rated: " + rating + "/5 stars!";

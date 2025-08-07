@@ -1,4 +1,4 @@
-package model; 
+package model;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +11,7 @@ import persistence.Writable;
 /* Represents list of desired hikes */
 public class Wishlist implements Writable {
 
-    private List<ToDoHike> hikesW; //list of ToDoHike
+    private List<ToDoHike> hikesW; // list of ToDoHike
     private String name;
 
     // EFFECTS: constructs wishlist with a name and empty list
@@ -23,7 +23,7 @@ public class Wishlist implements Writable {
     }
 
     public int getIndex(String date, String name) {
-        for (ToDoHike h: hikesW) {
+        for (ToDoHike h : hikesW) {
             if (h.getDate().equals(date) && h.getName().equals(name)) {
                 return h.getId();
             }
@@ -34,6 +34,7 @@ public class Wishlist implements Writable {
     // MODIFIES: this
     // EFFECTS: inserts a future hike into the list of hikes to complete
     public void addHike(ToDoHike h) {
+        EventLog.getInstance().logEvent(new Event("The hike: " + h.getName() + " is added to wishlist."));
         hikesW.add(h);
     }
 
@@ -49,7 +50,7 @@ public class Wishlist implements Writable {
 
     public List<ToDoHike> getHikes() {
         List<ToDoHike> hikes = new ArrayList<>();
-        for (ToDoHike h: hikesW) {
+        for (ToDoHike h : hikesW) {
             hikes.add(h);
         }
 
@@ -59,7 +60,7 @@ public class Wishlist implements Writable {
     // REQUIRES: non empty list
     // EFFECTS: gets the hike through id, returns null if not found
     public ToDoHike getHike(int id) {
-        for (ToDoHike h: hikesW) {
+        for (ToDoHike h : hikesW) {
             if (h.getId() == id) {
                 return h;
             }
@@ -73,26 +74,26 @@ public class Wishlist implements Writable {
     // EFFECTS: gets and returns all hike names in wishlist so user can view it
     public List<String> getHikeNames() {
         List<String> names = new ArrayList<>();
-        for (ToDoHike h: hikesW) {
+        for (ToDoHike h : hikesW) {
             String nameWithId = h.getId() + ". " + h.getName();
             names.add(nameWithId);
-        }      
+        }
 
-        return names; 
+        return names;
     }
 
     // MODIFIES: this
     // EFFECTS: returns the hike with the given id and removes it from the list;
-    //          returns null if no such hike exists
+    // returns null if no such hike exists
     public CompletedHike hikeCompleted(int id) {
-        for (ToDoHike h: hikesW) {
+        for (ToDoHike h : hikesW) {
             if (id == h.getId()) {
                 CompletedHike c = new CompletedHike(h.getName(), 0.0, h.getLength(), "", 0);
                 return c;
             }
         }
 
-        return null; 
+        return null;
     }
 
     @Override

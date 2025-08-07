@@ -25,8 +25,8 @@ public class HikesDone implements Writable {
     }
 
     // EFFECTS: returns a hike by name, returns null if hike is not found in list
-    public CompletedHike getHike(String  name) {
-        for (CompletedHike h: hikesD) {
+    public CompletedHike getHike(String name) {
+        for (CompletedHike h : hikesD) {
             if (h.getName().equals(name)) {
                 return h;
             }
@@ -35,9 +35,10 @@ public class HikesDone implements Writable {
         return null;
     }
 
-    // EFFECTS: returns a hike by index number, returns null if hike is not found in list
+    // EFFECTS: returns a hike by index number, returns null if hike is not found in
+    // list
     public CompletedHike getHike(int index) {
-        for (CompletedHike h: hikesD) {
+        for (CompletedHike h : hikesD) {
             if (h.getId() == (index)) {
                 return h;
             }
@@ -47,7 +48,7 @@ public class HikesDone implements Writable {
     }
 
     public int getIndex(String date, String name) {
-        for (CompletedHike h: hikesD) {
+        for (CompletedHike h : hikesD) {
             if (h.getDate().equals(date) && h.getName().equals(name)) {
                 return h.getId();
             }
@@ -61,9 +62,9 @@ public class HikesDone implements Writable {
     }
 
     // EFFECTS: gets a hike by name, returns false if hike is not found in list
-    //          true if found
+    // true if found
     public Boolean findHikeByName(String name) {
-        for (CompletedHike h: hikesD) {
+        for (CompletedHike h : hikesD) {
             if (h.getName().equals(name)) {
                 return true;
             }
@@ -74,6 +75,8 @@ public class HikesDone implements Writable {
     // MODIFIES: this
     // EFFECTS: inserts a completed hike into the list of hikes finished
     public void addHike(CompletedHike h) {
+        EventLog.getInstance()
+                .logEvent(new Event("The hike: " + h.getName() + " is added to completed list of hikes."));
         hikesD.add(h);
     }
 
@@ -82,30 +85,34 @@ public class HikesDone implements Writable {
         return hikesD.size();
     }
 
-    // EFFECTS: returns hike names in order of oldest -> latest added (numbered by id).
+    // EFFECTS: returns hike names in order of oldest -> latest added (numbered by
+    // id).
     public List<String> getHikeNames() {
         List<String> hikeNames = new ArrayList<>();
-        for (CompletedHike h: hikesD) {
-            String result =  h.getId() + ". " + h.getName();
+        for (CompletedHike h : hikesD) {
+            String result = h.getId() + ". " + h.getName();
             hikeNames.add(result);
         }
-        
+
         return hikeNames;
 
     }
 
-    // EFFECTS: adds all the average paces up from completed hikes / total size of list, 
-    //          returns 0.0 if no hikes in list
+    // EFFECTS: adds all the average paces up from completed hikes / total size of
+    // list,
+    // returns 0.0 if no hikes in list
     public double totalAvgPace() {
         double total = 0.0;
         if (hikesD.isEmpty()) {
             return total;
         } else {
-            for (CompletedHike h: hikesD) {
+            for (CompletedHike h : hikesD) {
                 total += h.avgPace();
             }
+            EventLog.getInstance().logEvent(new Event("Computed total average pace of completed hikes."));
             return total / hikesD.size();
         }
+
     }
 
     @Override

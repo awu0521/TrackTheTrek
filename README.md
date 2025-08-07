@@ -33,3 +33,26 @@ This project can be used by the general audience such as:
 - You can save the state of my application by clicking on the "Save Progress" button at the top.
 - You can reload the state of my application by clicking on the "Load Progress" button at the top.
 
+# Phase 4: Task 2
+- Thu Aug 07 03:27:57 PDT 2025
+- Made a wishlist hike named: Grouse
+- Thu Aug 07 03:27:57 PDT 2025
+- The hike: Grouse is added to wishlist.
+- Thu Aug 07 03:27:57 PDT 2025
+- Made a wishlist hike named: Seymour
+- Thu Aug 07 03:27:57 PDT 2025
+- The hike: Seymour is added to wishlist.
+- Thu Aug 07 03:27:57 PDT 2025
+- Made a completed hike named: Mt. Everest
+- The hike: Mt. Everest is added to completed list of hikes.
+- Thu Aug 07 03:27:57 PDT 2025
+- Thu Aug 07 03:27:57 PDT 2025
+- The hike: Cypress is added to completed list of hikes.
+- Thu Aug 07 03:27:57 PDT 2025
+- Made a completed hike named: Grouse
+- Thu Aug 07 03:27:57 PDT 2025
+- The hike: Grouse is added to completed list of hikes.
+- Thu Aug 07 03:28:00 PDT 2025
+- Viewed a wishlist hike details for: Grouse
+- Thu Aug 07 03:28:03 PDT 2025
+- Viewed a completed hike details for: Mt. Everest
